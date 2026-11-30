@@ -1,0 +1,19 @@
+{
+  "name": "GITE Academic Hub",
+  "short_name": "GITE Hub",
+  "description": "D.El.Ed Student Portal & Anonymous Open Voice - Zevora Union 2026-27",
+  "start_url": "/gite-academic-hub/",
+  "scope": "/gite-academic-hub/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

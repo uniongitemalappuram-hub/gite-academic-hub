@@ -101,7 +101,7 @@ footer a{color:#0284c7;font-weight:700;text-decoration:none}
   <div class="notice-card"><div class="notice-icon"><i class="fa-solid fa-bullhorn"></i></div><div class="notice-body"><h4>General Notice • Zevora Union</h4><p>Welcome to GITE Academic Hub! All Semester Question Papers, Study Notes, Union Events & 100% Anonymous Open Voice Portal are now live.</p></div></div>
   <div class="main-switch">
     <div class="mode-card active-study" id="btnStudy" onclick="switchMode('study')"><i class="fa-solid fa-book-open-reader"></i><h3>Study Hub</h3><span>Papers & Notes</span></div>
-    <div class="mode-card" id="btnVoice" onclick="switchMode('voice')"><i class="fa-solid fa-user-secret"></i><h3>Open Voice</h3><span>100% രഹസ്യം</span></div>
+    <div class="mode-card" id="btnVoice" onclick="switchMode('voice')"><i class="fa-solid fa-user-secret"></i><h3>Open Voice</h3><span>100% Anonymous</span></div>
     <div class="mode-card" id="btnEvents" onclick="switchMode('events')"><i class="fa-solid fa-images"></i><h3>Union Events</h3><span>Updates & Gallery</span></div>
   </div>
   <div id="viewStudy">
@@ -113,12 +113,12 @@ footer a{color:#0284c7;font-weight:700;text-decoration:none}
   </div>
   <div id="viewVoice" class="hidden">
     <section class="voice-box">
-      <div class="ov-head"><h2>Open Voice (തുറന്ന വേദി)</h2><span class="anon-badge">100% രഹസ്യം</span></div>
+      <div class="ov-head"><h2>Open Voice</h2><span class="anon-badge">100% Anonymous</span></div>
       <div class="ov-desc">നിങ്ങളുടെ പേരോ, ഇമെയിലോ, ഫോൺ വിവരങ്ങളോ ശേഖരിക്കുന്നതല്ല. വിദ്യാർത്ഥികളുടെ അഭിപ്രായങ്ങളും നിർദ്ദേശങ്ങളും പരാതികളും പൂർണ്ണമായും രഹസ്യമായി <strong>Zevora College Union</strong>-ലേക്ക് നേരിട്ട് ലഭിക്കുന്നതാണ്.</div>
       <form onsubmit="sendMsg(event)">
-        <div class="fg"><label>വിഷയം തിരഞ്ഞെടുക്കുക (Category)</label><select id="cat" class="fc"><option value="Academic & Classes">പഠനവും ക്ലാസ്സുകളും (Academic & Classes)</option><option value="Campus Facilities">ക്യാമ്പസ് സൗകര്യങ്ങൾ (Campus Facilities)</option><option value="Union Programs & Suggestions">യൂണിയൻ പരിപാടികളും നിർദ്ദേശങ്ങളും (Union Programs)</option><option value="General Grievance">പൊതുവായ പരാതികൾ (General Grievance)</option></select></div>
-        <div class="fg"><label>നിങ്ങളുടെ സന്ദേശം (Anonymous Message)</label><textarea id="msg" class="fc" placeholder="നിങ്ങളുടെ അഭിപ്രായങ്ങളോ നിർദ്ദേശങ്ങളോ ഇവിടെ നിർഭയം എഴുതുക..." required></textarea></div>
-        <button type="submit" id="sbtn" class="sub-btn">രഹസ്യമായി അയക്കുക (Send Anonymously)</button>
+        <div class="fg"><label>Category</label><select id="cat" class="fc"><option value="Academic & Classes">Academic & Classes</option><option value="Campus Facilities">Campus Facilities</option><option value="Union Programs & Suggestions">Union Programs & Suggestions</option><option value="General Grievance">General Grievance</option></select></div>
+        <div class="fg"><label>നിങ്ങളുടെ സന്ദേശം</label><textarea id="msg" class="fc" placeholder="നിങ്ങളുടെ അഭിപ്രായങ്ങളോ നിർദ്ദേശങ്ങളോ ഇവിടെ നിർഭയം എഴുതുക..." required></textarea></div>
+        <button type="submit" id="sbtn" class="sub-btn">Send Anonymously</button>
         <div id="ok" class="alert-ok"></div>
       </form>
     </section>
@@ -145,7 +145,7 @@ footer a{color:#0284c7;font-weight:700;text-decoration:none}
     <p>100% സുരക്ഷിതം • ലോഗിൻ ആവശ്യമില്ല • Zero Permissions</p>
     <a href="GITE%20Hub.apk" download="GITE-Hub.apk" class="apk-btn"><i class="fa-brands fa-android"></i> Download Android App (APK)</a>
     <div class="ios-box"><strong><i class="fa-brands fa-apple"></i> iPhone ഉപയോഗിക്കുന്നവർക്ക്:</strong><br>Safari ബ്രൗസറിൽ താഴെയുള്ള <strong>Share</strong> അമർത്തി <strong>"Add to Home Screen"</strong> തിരഞ്ഞെടുക്കുക.</div>
-    <button type="button" class="modal-close" onclick="document.getElementById('installModal').style.display='none'">അടയ്ക്കുക (Close)</button>
+    <button type="button" class="modal-close" onclick="document.getElementById('installModal').style.display='none'">Close</button>
   </div>
 </div>
 <footer><p>Have notes to share? <a href="https://wa.me/918848784236" target="_blank">Share via WhatsApp →</a></p><p style="margin-top:5px">Zevora College Union (2026–27) • GITE Down Hill, Malappuram</p></footer>
@@ -175,10 +175,10 @@ document.getElementById("grid").innerHTML=arr.map(i=>`<div class="res-card"><div
 function sendMsg(e){
 e.preventDefault();
 const b=document.getElementById("sbtn"),o=document.getElementById("ok");
-b.disabled=true;b.innerHTML="അയക്കുന്നു... (Sending...)";
+b.disabled=true;b.innerHTML="Sending...";
 fetch(URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({category:document.getElementById("cat").value,message:document.getElementById("msg").value})}).finally(()=>{
 o.style.display="block";o.innerHTML="✅ നിങ്ങളുടെ സന്ദേശം 100% രഹസ്യമായി (Anonymously) യൂണിയന് അയച്ചു കഴിഞ്ഞു!";
-document.getElementById("msg").value="";b.disabled=false;b.innerHTML="രഹസ്യമായി അയക്കുക (Send Anonymously)";
+document.getElementById("msg").value="";b.disabled=false;b.innerHTML="Send Anonymously";
 });
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}

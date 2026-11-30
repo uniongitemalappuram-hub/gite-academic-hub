@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
 <title>GITE Academic Hub | Zevora Union 2026–27</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -170,6 +171,7 @@ o.style.display="block";o.innerHTML="✅ നിങ്ങളുടെ സന്�
 document.getElementById("msg").value="";b.disabled=false;b.innerHTML="Send Anonymously";
 });
 }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 draw();
 </script>
 </body>

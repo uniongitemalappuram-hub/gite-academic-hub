@@ -1,178 +1,480 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-<link rel="manifest" href="manifest.json">
-<title>GITE Academic Hub | Zevora Union 2026–27</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--primary:#0f172a;--accent:#0ea5e9;--purple:#6366f1;--teal:#10b981;--bg:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);line-height:1.5}
-.navbar{background:#0f172a;color:#fff;padding:.85rem 5%;position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{background:linear-gradient(135deg,#0ea5e9,#10b981);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.brand h1{font-size:1.05rem;font-weight:800}
-.brand span{font-size:.68rem;color:#94a3b8;display:block;text-transform:uppercase}
-.nav-right{display:flex;align-items:center;gap:7px}
-.install-btn{background:linear-gradient(135deg,#0ea5e9,#10b981);color:#0f172a;border:none;padding:5px 11px;border-radius:50px;font-size:.7rem;font-weight:800;cursor:pointer}
-.union-pill{background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.35);color:#38bdf8;padding:4px 10px;border-radius:50px;font-size:.68rem;font-weight:700}
-.hero{background:radial-gradient(circle at top right,#1e293b,#0f172a);color:#fff;padding:1.6rem 5% 3.6rem;text-align:center}
-.hero h2{font-size:1.55rem;font-weight:800;margin-bottom:.3rem}
-.hero p{color:#cbd5e1;font-size:.84rem;max-width:480px;margin:0 auto}
-.container{max-width:800px;margin:-2.3rem auto 2.5rem;padding:0 4%;position:relative;z-index:10}
-.notice-card{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fcd34d;border-radius:16px;padding:.95rem 1.1rem;margin-bottom:1rem;display:flex;align-items:flex-start;gap:11px}
-.notice-icon{background:#f59e0b;color:#fff;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.notice-body h4{font-size:.78rem;font-weight:800;color:#92400e;text-transform:uppercase}
-.notice-body p{font-size:.82rem;color:#78350f;font-weight:600}
-.main-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.2rem}
-.mode-card{background:#fff;border:2px solid var(--border);border-radius:15px;padding:.9rem .45rem;text-align:center;cursor:pointer}
-.mode-card i{font-size:1.15rem;margin-bottom:4px;display:block;color:var(--muted)}
-.mode-card h3{font-size:.83rem;font-weight:800}
-.mode-card span{font-size:.65rem;color:var(--muted);display:block;font-weight:600}
-.mode-card.active-study{border-color:var(--accent);background:#f0f9ff}
-.mode-card.active-study i,.mode-card.active-study h3{color:#0284c7}
-.mode-card.active-voice{border-color:var(--purple);background:#eef2ff}
-.mode-card.active-voice i,.mode-card.active-voice h3{color:#4f46e5}
-.mode-card.active-events{border-color:var(--teal);background:#ecfdf5}
-.mode-card.active-events i,.mode-card.active-events h3{color:#059669}
-.control-box{background:#fff;border-radius:18px;padding:1.05rem;border:1px solid var(--border);margin-bottom:1.2rem}
-.dept-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f1f5f9;padding:4px;border-radius:11px;margin-bottom:.8rem}
-.dept-btn{background:transparent;border:none;padding:8px 5px;border-radius:8px;font-weight:700;font-size:.85rem;color:var(--muted);cursor:pointer}
-.dept-btn.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.filter-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tab-btn{background:#f8fafc;border:1.5px solid var(--border);padding:8px 4px;border-radius:9px;font-weight:700;font-size:.74rem;color:var(--muted);cursor:pointer}
-.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
-.res-card{background:#fff;border-radius:16px;padding:1.2rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
-.sem-badge{background:#e0f2fe;color:#0284c7;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:50px}
-.sem-badge.purple{background:#eef2ff;color:#4f46e5}
-.sem-badge.green{background:#dcfce7;color:#059669}
-.res-card h3{font-size:1rem;font-weight:800;margin-bottom:.25rem}
-.res-card p{font-size:.78rem;color:var(--muted);margin-bottom:1rem}
-.open-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:#f8fafc;color:var(--primary);text-decoration:none;padding:9px;border-radius:10px;font-size:.82rem;font-weight:700;border:1px solid var(--border)}
-.voice-box{background:#fff;border-radius:20px;padding:1.5rem;border:1px solid var(--border);border-top:4px solid var(--purple)}
-.ov-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
-.ov-head h2{font-size:1.15rem;font-weight:800}
-.anon-badge{background:#eef2ff;color:#4f46e5;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:50px}
-.ov-desc{font-size:.78rem;color:var(--muted);background:#f8fafc;padding:9px 12px;border-radius:9px;border-left:3px solid var(--purple);margin-bottom:1.1rem}
-.fg{margin-bottom:1rem}
-.fg label{display:block;font-size:.78rem;font-weight:700;margin-bottom:.35rem}
-.fc{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid var(--border);background:#f8fafc;font-size:.88rem}
-textarea.fc{min-height:120px}
-.sub-btn{width:100%;background:linear-gradient(135deg,#0f172a,#4f46e5);color:#fff;border:none;padding:13px;border-radius:11px;font-size:.9rem;font-weight:700;cursor:pointer}
-.alert-ok{display:none;margin-top:.9rem;padding:11px;border-radius:10px;background:#dcfce7;color:#15803d;font-size:.82rem;font-weight:700;text-align:center}
-.events-box{background:#fff;border-radius:20px;padding:1.3rem;border:1px solid var(--border);border-top:4px solid var(--teal)}
-.ev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
-.ev-head h2{font-size:1.1rem;font-weight:800}
-.ev-pill{background:#dcfce7;color:#059669;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:50px}
-.drive-frame{width:100%;height:460px;border:1px solid var(--border);border-radius:12px}
-.ev-link{display:inline-flex;align-items:center;gap:6px;margin-top:.8rem;font-size:.8rem;font-weight:700;color:#059669;text-decoration:none}
-.quick-links{background:#fff;border-radius:16px;padding:1rem;border:1px solid var(--border);margin-top:1.4rem}
-.quick-links h4{font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:.65rem}
-.ql-row{display:flex;flex-wrap:wrap;gap:8px}
-.ql-chip{background:#f8fafc;border:1px solid var(--border);color:var(--primary);text-decoration:none;padding:7px 12px;border-radius:10px;font-size:.76rem;font-weight:700}
-.ql-chip.wa{background:#ecfdf5;border-color:#a7f3d0;color:#059669}
-.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
-.modal-card{background:#fff;border-radius:20px;padding:1.5rem;max-width:380px;width:100%;text-align:center}
-.modal-card h3{font-size:1.1rem;font-weight:800;margin-bottom:.5rem}
-.modal-card p{font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.6}
-.modal-close{background:var(--primary);color:#fff;border:none;padding:10px 24px;border-radius:10px;font-weight:700;cursor:pointer}
-.hidden{display:none!important}
-footer{text-align:center;padding:1.5rem 5% 2.2rem;color:var(--muted);font-size:.78rem}
-footer a{color:#0284c7;font-weight:700;text-decoration:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GITE Academic Hub | Zevora Union 2026-27</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --gold: #b45309;
+      --gold-bg: #fffbeb;
+      --gold-border: #fde68a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+
+    /* Top Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-text span { font-size: 0.72rem; color: #94a3b8; display: block; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Download Button in Header (Visible only in Browser, Hidden inside App) */
+    .download-app-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    /* Hide download button when opened as an installed App */
+    @media all and (display-mode: standalone) {
+      .download-app-btn { display: none !important; }
+    }
+
+    main { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+
+    /* Hero Title */
+    .hero { text-align: center; margin: 8px 0 20px; }
+    .hero h2 { font-size: 1.55rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .hero p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    /* Notice Box */
+    .notice {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .notice-badge {
+      background: #fef3c7;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .notice-content h4 { font-size: 0.75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .notice-content p { font-size: 0.84rem; color: #78350f; margin-top: 2px; }
+
+    /* Primary Feature Cards */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .nav-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-card.active {
+      border-color: var(--accent);
+      background: #f0f9ff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+    }
+    .nav-card .icon { font-size: 1.25rem; margin-bottom: 6px; }
+    .nav-card h3 { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+    .nav-card span { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* Filter Bars */
+    .filter-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tabs + .tabs { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .tab-btn {
+      padding: 9px 8px;
+      border: none;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Semester Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .sem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .sem-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .sem-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .sem-card h3 { font-size: 1.02rem; font-weight: 700; color: var(--primary); }
+    .sem-card p { font-size: 0.82rem; color: var(--muted); margin: 4px 0 14px; }
+    .drive-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .panel-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .panel-box p { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .primary-cta {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Official Links */
+    .quick-links {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .quick-links h4 { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 14px;
+      background: #f1f5f9;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding-top: 8px; }
+    footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    /* Modal for App Download Options */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .modal-box h3 { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .modal-box p { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    .apk-dl-btn {
+      display: block;
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+    .ios-note {
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: #334155;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 8px 20px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<nav class="navbar">
-  <div class="brand"><div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div><div><h1>GITE Academic Hub</h1><span>Malappuram</span></div></div>
-  <div class="nav-right"><button type="button" class="install-btn" onclick="document.getElementById('installModal').style.display='flex'"><i class="fa-solid fa-download"></i> App</button><span class="union-pill">Zevora 2026–27</span></div>
-</nav>
-<header class="hero"><h2>D.El.Ed Student Portal</h2><p>Study resources, union updates & 100% anonymous student voice.</p></header>
-<main class="container">
-  <div class="notice-card"><div class="notice-icon"><i class="fa-solid fa-bullhorn"></i></div><div class="notice-body"><h4>General Notice • Zevora Union</h4><p>Welcome to GITE Academic Hub! All Semester Question Papers, Study Notes, Union Events & 100% Anonymous Open Voice Portal are now live.</p></div></div>
-  <div class="main-switch">
-    <div class="mode-card active-study" id="btnStudy" onclick="switchMode('study')"><i class="fa-solid fa-book-open-reader"></i><h3>Study Hub</h3><span>Papers & Notes</span></div>
-    <div class="mode-card" id="btnVoice" onclick="switchMode('voice')"><i class="fa-solid fa-user-secret"></i><h3>Open Voice</h3><span>100% Anonymous</span></div>
-    <div class="mode-card" id="btnEvents" onclick="switchMode('events')"><i class="fa-solid fa-images"></i><h3>Union Events</h3><span>Updates & Gallery</span></div>
-  </div>
-  <div id="viewStudy">
-    <div class="control-box">
-      <div class="dept-tabs"><button type="button" class="dept-btn active" id="d-general" onclick="setDept('general')">General</button><button type="button" class="dept-btn" id="d-urdu" onclick="setDept('urdu')">Urdu</button><button type="button" class="dept-btn" id="d-arabic" onclick="setDept('arabic')">Arabic</button></div>
-      <div class="filter-tabs"><button type="button" class="tab-btn active" id="t-qp" onclick="setType('qp')">Question Papers</button><button type="button" class="tab-btn" id="t-notes" onclick="setType('notes')">Study Notes</button><button type="button" class="tab-btn" id="t-teaching" onclick="setType('teaching')">Teaching Manuals</button></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="GITE Malappuram Logo" />
+        <div class="brand-text">
+          <h1>GITE Academic Hub</h1>
+          <span>Malappuram • Zevora Union</span>
+        </div>
+      </div>
+      <button class="download-app-btn" onclick="openAppModal()">⬇ Get App</button>
     </div>
-    <div class="resource-grid" id="grid"></div>
-  </div>
-  <div id="viewVoice" class="hidden">
-    <section class="voice-box">
-      <div class="ov-head"><h2>Open Voice Portal</h2><span class="anon-badge">100% Anonymous</span></div>
-      <div class="ov-desc">പേരോ ഇമെയിലോ ശേഖരിക്കുന്നതല്ല. നിങ്ങളുടെ അഭിപ്രായങ്ങളും പരാതികളും പൂർണ്ണമായും രഹസ്യമായി <strong>Zevora College Union</strong>-ലേക്ക് നേരിട്ട് ലഭിക്കുന്നതാണ്.</div>
-      <form onsubmit="sendMsg(event)">
-        <div class="fg"><label>Category / വിഷയം</label><select id="cat" class="fc"><option value="Academic & Classes">Academic & Classes</option><option value="Campus Facilities">Campus Facilities</option><option value="Union Programs & Suggestions">Union Programs & Suggestions</option><option value="General Grievance">General Grievance</option></select></div>
-        <div class="fg"><label>Anonymous Message / നിങ്ങളുടെ സന്ദേശം</label><textarea id="msg" class="fc" placeholder="Write your feedback freely..." required></textarea></div>
-        <button type="submit" id="sbtn" class="sub-btn">Send Anonymously</button>
-        <div id="ok" class="alert-ok"></div>
-      </form>
-    </section>
-  </div>
-  <div id="viewEvents" class="hidden">
-    <section class="events-box">
-      <div class="ev-head"><h2>Zevora Union Events & Gallery</h2><span class="ev-pill">Live Updates</span></div>
-      <iframe class="drive-frame" src="https://drive.google.com/embeddedfolderview?id=1vp9XBM2sHqPTgpGIUo1nNA40Qh1jw2vl#grid"></iframe>
-      <div style="text-align:right"><a href="https://drive.google.com/drive/folders/1vp9XBM2sHqPTgpGIUo1nNA40Qh1jw2vl" target="_blank" class="ev-link">Open Full Folder →</a></div>
-    </section>
-  </div>
-  <div class="quick-links">
-    <h4>Official Links & Quick Share</h4>
-    <div class="ql-row">
-      <a href="https://pareekshabhavan.kerala.gov.in/" target="_blank" class="ql-chip">Pareekshabhavan</a>
-      <a href="https://scert.kerala.gov.in/" target="_blank" class="ql-chip">SCERT Kerala</a>
-      <a href="https://wa.me/?text=Check%20out%20GITE%20Academic%20Hub:%20https://uniongitemalappuram-hub.github.io/gite-academic-hub/" target="_blank" class="ql-chip wa">Share Portal</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h2>D.El.Ed Student Portal</h2>
+      <p>Study resources, union updates & 100% anonymous student voice</p>
+    </div>
+
+    <div class="notice">
+      <div class="notice-badge">NOTICE</div>
+      <div class="notice-content">
+        <h4>General Notice • Zevora Union</h4>
+        <p>Welcome to GITE Academic Hub! All Semester Question Papers, Study Notes, Union Events & 100% Anonymous Open Voice Portal are now live.</p>
+      </div>
+    </div>
+
+    <div class="nav-grid">
+      <div class="nav-card active" onclick="switchMainTab('study', this)">
+        <div class="icon">📚</div>
+        <h3>Study Hub</h3>
+        <span>Papers & Notes</span>
+      </div>
+      <a href="open-voice.html" class="nav-card">
+        <div class="icon">🔒</div>
+        <h3>Open Voice</h3>
+        <span>100% Anonymous</span>
+      </a>
+      <div class="nav-card" onclick="switchMainTab('events', this)">
+        <div class="icon">✨</div>
+        <h3>Union Events</h3>
+        <span>Updates & Gallery</span>
+      </div>
+    </div>
+
+    <div id="study-section" class="section-panel active">
+      <div class="filter-group">
+        <div class="tabs" id="stream-tabs">
+          <button class="tab-btn active" onclick="setStream('General', this)">General</button>
+          <button class="tab-btn" onclick="setStream('Urdu', this)">Urdu</button>
+          <button class="tab-btn" onclick="setStream('Arabic', this)">Arabic</button>
+        </div>
+        <div class="tabs" id="type-tabs">
+          <button class="tab-btn active" onclick="setType('Question Papers', this)">Question Papers</button>
+          <button class="tab-btn" onclick="setType('Study Notes', this)">Study Notes</button>
+          <button class="tab-btn" onclick="setType('Teaching Manuals', this)">Teaching Manuals</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cards-container"></div>
+    </div>
+
+    <div id="events-section" class="section-panel">
+      <div class="panel-box">
+        <h3>Zevora College Union 2026-27</h3>
+        <p>Stay updated with campus programs, arts & sports festivals (Kalista '26, Victoria '26), and academic workshops at GITE Down Hill, Malappuram.</p>
+        <a href="https://www.instagram.com/zevora_union_2026-27" target="_blank" class="primary-cta">Follow Union Updates</a>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <h4>Official Links & Quick Access</h4>
+      <div class="link-pills">
+        <a href="https://pareekshabhavan.kerala.gov.in/" target="_blank" class="pill">Pareekshabhavan</a>
+        <a href="https://scert.kerala.gov.in/" target="_blank" class="pill">SCERT Kerala</a>
+        <a href="open-voice.html" class="pill">Submit Anonymous Feedback</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>Have notes to share? <a href="https://wa.me/?text=Here%20are%20D.El.Ed%20study%20notes%20for%20GITE%20Academic%20Hub">Share via WhatsApp</a></p>
+      <p style="margin-top:4px;">Zevora College Union (2026-27) • GITE Down Hill, Malappuram</p>
+    </footer>
+  </main>
+
+  <!-- App Install Modal (Only triggered when user taps "Get App" in browser) -->
+  <div class="modal-overlay" id="app-modal">
+    <div class="modal-box">
+      <h3>Install GITE Academic Hub</h3>
+      <p>100% Secure • No Login • Zero Permissions</p>
+      <a href="GITE%20Hub.apk" download="GITE-Hub.apk" class="apk-dl-btn">📲 Download Android App (APK)</a>
+      <div class="ios-note">
+        <strong>🍎 iPhone Users:</strong><br/>
+        Open this link in <b>Safari</b> → Tap <b>Share</b> icon → Select <b>"Add to Home Screen"</b>.
+      </div>
+      <button class="close-btn" onclick="closeAppModal()">Close</button>
     </div>
   </div>
-</main>
-<div class="modal-bg" id="installModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-card"><h3>ഫോണിൽ App പോലെ സേവ് ചെയ്യാം</h3><p><strong>Android:</strong> Chrome മെനുവിൽ (⋮) തൊട്ട് <strong>"Add to Home screen"</strong> അമർത്തുക.<br><br><strong>iPhone:</strong> Safari-യിൽ <strong>Share</strong> അമർത്തി <strong>"Add to Home Screen"</strong> തിരഞ്ഞെടുക്കുക.</p><button type="button" class="modal-close" onclick="document.getElementById('installModal').style.display='none'">ശരി</button></div>
-</div>
-<footer><p>Have notes to share? <a href="https://wa.me/918848784236" target="_blank">Share via WhatsApp →</a></p><p style="margin-top:5px">Zevora College Union (2026–27) • GITE Down Hill, Malappuram</p></footer>
-<script>
-const URL="https://script.google.com/macros/s/AKfycbyO_qDT2nnaBk3XmHZAm6auiM-uMjntiYpjuC_mqctPruxTUwcrvK3BTzBps_5KC_jONQ/exec";
-const L={
-general:{n1:"https://drive.google.com/drive/folders/190GGjhPnYxuYjtNr_3PHsUuodkRGAqZG",q1:"https://drive.google.com/drive/folders/1gybTFPngLIUXI8eifeaCDcY8Vnfy0LGb",n2:"https://drive.google.com/drive/folders/1Q2ccfr2xvxu36CSADSeZxjnnHHDWnSMy",q2:"https://drive.google.com/drive/folders/1WiN7o7Q9P95Pbp4mZ9d7s-xB9hEqolEY",n3:"https://drive.google.com/drive/folders/19PaHm1LK5PO8ED0XKuQiq6QxqOD50GsB",q3:"https://drive.google.com/drive/folders/1yALJxxwFFc13VtJc1gGRzdVVl_TFdVTK",n4:"https://drive.google.com/drive/folders/1gHztDKy4tSglG2QA4ozYChE5aGYUbtK9",q4:"https://drive.google.com/drive/folders/1GBv8kOBZ7yrRaHzpi-tnTdkLdFKIEXGw",tm:"https://drive.google.com/drive/folders/1Rf9ri-MWHkCpvbeyF5mTYC_grHdqOZuC"},
-urdu:{n1:"https://drive.google.com/drive/folders/13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"https://drive.google.com/drive/folders/1R-cI9dxyq-rwodo3BXV2Jn_yc4He_GdC",n2:"https://drive.google.com/drive/folders/1wuOm3jv8NL3uTQMnrClffJGuuIQr9_P4",q2:"https://drive.google.com/drive/folders/1nO1qYfyokCMx_iPUCA44lSq3429JVzIO",n3:"https://drive.google.com/drive/folders/1SiCdmKcdDqi1cbKBcoSrLi3DOzN7RO08",q3:"https://drive.google.com/drive/folders/1ENJn9Eaj-5TxP8vnjQNS7Jzru2m8MSyR",n4:"https://drive.google.com/drive/folders/1X17NFwnomoKEErrASPk-xSmvYkioMc8X",q4:"https://drive.google.com/drive/folders/100AnhmyzpSmQcGwwgMG5PRLzzd5Puyyo",tm:"https://drive.google.com/drive/folders/1aFngBGMEtP8vQ5PChFjJmts9Q7n6hPb2"},
-arabic:{n1:"https://drive.google.com/drive/folders/1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"https://drive.google.com/drive/folders/1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"https://drive.google.com/drive/folders/1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"https://drive.google.com/drive/folders/1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"https://drive.google.com/drive/folders/1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"https://drive.google.com/drive/folders/17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",n4:"https://drive.google.com/drive/folders/1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"https://drive.google.com/drive/folders/1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"https://drive.google.com/drive/folders/1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
-};
-let dept="general",type="qp";
-function switchMode(m){
-document.getElementById("viewStudy").classList.toggle("hidden",m!=="study");
-document.getElementById("viewVoice").classList.toggle("hidden",m!=="voice");
-document.getElementById("viewEvents").classList.toggle("hidden",m!=="events");
-document.getElementById("btnStudy").className="mode-card"+(m==="study"?" active-study":"");
-document.getElementById("btnVoice").className="mode-card"+(m==="voice"?" active-voice":"");
-document.getElementById("btnEvents").className="mode-card"+(m==="events"?" active-events":"");
-}
-function setDept(d){dept=d;["general","urdu","arabic"].forEach(x=>document.getElementById("d-"+x).classList.toggle("active",x===d));draw()}
-function setType(t){type=t;["qp","notes","teaching"].forEach(x=>document.getElementById("t-"+x).classList.toggle("active",x===t));draw()}
-function draw(){
-const name=dept[0].toUpperCase()+dept.slice(1),lk=L[dept];
-let arr=type==="qp"?[{k:"q1",b:"SEM 1 QP",c:"purple",t:"Semester 1 Question Papers",s:name+" previous exam papers"},{k:"q2",b:"SEM 2 QP",c:"purple",t:"Semester 2 Question Papers",s:name+" previous exam papers"},{k:"q3",b:"SEM 3 QP",c:"purple",t:"Semester 3 Question Papers",s:name+" previous exam papers"},{k:"q4",b:"SEM 4 QP",c:"purple",t:"Semester 4 Question Papers",s:name+" previous exam papers"}]:type==="notes"?[{k:"n1",b:"SEMESTER 1",c:"",t:"Semester 1 Study Notes",s:name+" stream lecture notes & PDFs"},{k:"n2",b:"SEMESTER 2",c:"",t:"Semester 2 Study Notes",s:name+" stream lecture notes & PDFs"},{k:"n3",b:"SEMESTER 3",c:"",t:"Semester 3 Study Notes",s:name+" stream lecture notes & PDFs"},{k:"n4",b:"SEMESTER 4",c:"",t:"Semester 4 Study Notes",s:name+" stream lecture notes & PDFs"}]:[{k:"tm",b:"PRACTICUM",c:"green",t:"Teaching Manuals & TLM",s:name+" lesson plans & teaching aids"}];
-document.getElementById("grid").innerHTML=arr.map(i=>`<div class="res-card"><div><div class="card-top"><span class="sem-badge ${i.c}">${i.b}</span><i class="fa-brands fa-google-drive" style="color:#94a3b8"></i></div><h3>${i.t}</h3><p>${i.s}</p></div><a href="${lk[i.k]}" target="_blank" class="open-btn">Open Google Drive →</a></div>`).join("");
-}
-function sendMsg(e){
-e.preventDefault();
-const b=document.getElementById("sbtn"),o=document.getElementById("ok");
-b.disabled=true;b.innerHTML="Sending...";
-fetch(URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({category:document.getElementById("cat").value,message:document.getElementById("msg").value})}).finally(()=>{
-o.style.display="block";o.innerHTML="✅ നിങ്ങളുടെ സന്ദേശം 100% രഹസ്യമായി (Anonymously) യൂണിയന് അയച്ചു കഴിഞ്ഞു!";
-document.getElementById("msg").value="";b.disabled=false;b.innerHTML="Send Anonymously";
-});
-}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
-draw();
-</script>
+
+  <script>
+    let currentStream = 'General';
+    let currentType = 'Question Papers';
+
+    const driveLinks = {
+      1: "https://drive.google.com/",
+      2: "https://drive.google.com/",
+      3: "https://drive.google.com/",
+      4: "https://drive.google.com/"
+    };
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '';
+      const shortTag = currentType === 'Question Papers' ? 'QP' : (currentType === 'Study Notes' ? 'NOTES' : 'TM');
+
+      for (let sem = 1; sem <= 4; sem++) {
+        container.innerHTML += `
+          <div class="sem-card">
+            <div class="sem-top">
+              <span class="sem-tag">SEM ${sem} ${shortTag}</span>
+              <span style="color:#94a3b8; font-size:0.85rem;">📁</span>
+            </div>
+            <h3>Semester ${sem} ${currentType}</h3>
+            <p>${currentStream} ${currentType.toLowerCase()} & resources</p>
+            <a href="${driveLinks[sem]}" target="_blank" class="drive-btn">Open Google Drive →</a>
+          </div>
+        `;
+      }
+    }
+
+    function setStream(stream, btn) {
+      currentStream = stream;
+      document.querySelectorAll('#stream-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
+
+    function setType(type, btn) {
+      currentType = type;
+      document.querySelectorAll('#type-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
+
+    function switchMainTab(tab, card) {
+      document.querySelectorAll('.nav-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(tab + '-section').classList.add('active');
+    }
+
+    function openAppModal() {
+      document.getElementById('app-modal').style.display = 'flex';
+    }
+    function closeAppModal() {
+      document.getElementById('app-modal').style.display = 'none';
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    renderCards();
+  </script>
 </body>
 </html>

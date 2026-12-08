@@ -5,22 +5,24 @@ urdu:{n1:"13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"1R-cI9dxyq-rwodo3BXV2Jn_yc4He_G
 arabic:{n1:"1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",n4:"1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
 };
 
-let stateData = JSON.parse(localStorage.getItem("GITE_V2_DATA")) || PORTAL_DATA;
-let dept="general",type="qp",curMode="study",tIdx=0,dailySet=[];
+let stateData = JSON.parse(localStorage.getItem("GITE_V4_DATA")) || PORTAL_DATA;
+let dept="general",type="qp",curMode="home",tIdx=0,dailySet=[];
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
 function switchMode(m,p=true){
   curMode=m;
-  ["Study","Faculty","Ktet","Voice","Events"].forEach(x=>document.getElementById("view"+x).classList.toggle("hidden",m!==x.toLowerCase()));
+  ["Home","Study","Faculty","Ktet","Voice","Events"].forEach(x=>document.getElementById("view"+x).classList.toggle("hidden",m!==x.toLowerCase()));
+  document.getElementById("btnHome").className="mode-card"+(m==="home"?" active-home":"");
   document.getElementById("btnStudy").className="mode-card"+(m==="study"?" active-study":"");
   document.getElementById("btnFaculty").className="mode-card"+(m==="faculty"?" active-faculty":"");
   document.getElementById("btnKtet").className="mode-card"+(m==="ktet"?" active-ktet":"");
   document.getElementById("btnVoice").className="mode-card"+(m==="voice"?" active-voice":"");
   document.getElementById("btnEvents").className="mode-card"+(m==="events"?" active-events":"");
-  if(p&&m!=="study")history.pushState({mode:m},"");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(p&&m!=="home")history.pushState({mode:m},"");
 }
-window.addEventListener("popstate",()=>{if(curMode!=="study")switchMode("study",false)});
+window.addEventListener("popstate",()=>{if(curMode!=="home")switchMode("home",false)});
 
 function setDept(d){dept=d;["general","urdu","arabic"].forEach(x=>document.getElementById("d-"+x).classList.toggle("active",x===d));draw()}
 function setType(t){type=t;["qp","notes","teaching","syllabus"].forEach(x=>document.getElementById("t-"+x).classList.toggle("active",x===t));draw()}
@@ -50,7 +52,10 @@ function renderDirectory(){
   document.getElementById("langArabicSlot").innerHTML=stateData.faculty.language.arabic.map(p=>cardHTML(p)).join("");
   document.getElementById("langUrduSlot").innerHTML=stateData.faculty.language.urdu.map(p=>cardHTML(p)).join("");
   document.getElementById("langGenSlot").innerHTML=stateData.faculty.language.general.map(p=>cardHTML(p)).join("");
-  document.getElementById("unionSlot").innerHTML=stateData.union.map(p=>cardHTML(p)).join("");
+  document.getElementById("unionSlot").innerHTML=stateData.union.map(p=>{
+    const av=`https://ui-avatars.com/api/?background=0f766e&color=ffffff&bold=true&name=${encodeURIComponent(p.name)}`;
+    return `<div style="display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;padding:7px 9px;border-radius:10px"><img src="${esc(p.photo)}" onerror="this.src='${av}'" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0"><div><div style="font-size:.76rem;font-weight:800;color:#0f172a;line-height:1.2">${esc(p.name)}</div><div style="font-size:.64rem;color:#64748b;font-weight:600">${esc(p.role)}</div></div></div>`;
+  }).join("");
 }
 
 function renderTicker(){document.getElementById("tickerTrack").innerHTML=stateData.notices.map(n=>`<div class="ticker-item">${esc(n)}</div>`).join("")}
@@ -66,14 +71,14 @@ function renderQuiz(){
 function checkQuiz(){
   let sc=0;
   dailySet.forEach((q,i)=>{const c=document.querySelector(`input[name="kq${i}"]:checked`);if(c&&parseInt(c.value)===q.a)sc++});
-  document.getElementById("quizScore").textContent=`Score: ${sc} / ${dailySet.length}`;
+  document.getElementById("quizScore").textContent=`നിങ്ങളുടെ സ്കോർ: ${sc} / ${dailySet.length}`;
 }
 
 function sendMsg(e){
   e.preventDefault();const b=document.getElementById("sbtn"),o=document.getElementById("ok");
   b.disabled=true;b.innerHTML="Sending...";
   fetch(URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({category:document.getElementById("cat").value,message:document.getElementById("msg").value})}).finally(()=>{
-    o.style.display="block";o.innerHTML="✅ Your message has been sent 100% anonymously!";
+    o.style.display="block";o.innerHTML="✅ നിങ്ങളുടെ സന്ദേശം 100% രഹസ്യമായി (Anonymously) അയച്ചു കഴിഞ്ഞു!";
     document.getElementById("msg").value="";b.disabled=false;b.innerHTML="Send Anonymously";
   });
 }
@@ -84,7 +89,7 @@ async function sha256(str){
 }
 function openAdmin(){document.getElementById("adminModal").style.display="flex"}
 async function verifyAdmin(){
-  const h=await sha256(document.getElementById("admPass").value);
+  const h=await sha256(document.getElementById("admPass").value.trim());
   if(h===stateData.passHash){
     document.getElementById("admLoginBox").classList.add("hidden");
     document.getElementById("admDashBox").classList.remove("hidden");
@@ -94,21 +99,25 @@ async function verifyAdmin(){
 function refreshAdminUI(){
   document.getElementById("admNoticeList").innerHTML=stateData.notices.map((n,i)=>`<div class="adm-row"><span>${esc(n)}</span><button type="button" class="del-btn" onclick="delNotice(${i})">Del</button></div>`).join("");
   document.getElementById("edPrin").value=stateData.principal.name;
-  document.getElementById("edChair").value=stateData.union[0].name;
+  document.getElementById("admUnionInputs").innerHTML=stateData.union.map((u,i)=>`<input type="text" id="edU${i}" class="fc" value="${esc(u.name)}" placeholder="${esc(u.role)}" style="margin-bottom:5px;padding:7px 10px;font-size:.8rem">`).join("");
 }
 function addNotice(){
   const v=document.getElementById("newNoticeTxt").value.trim();if(!v)return;
-  stateData.notices.unshift(v);localStorage.setItem("GITE_V2_DATA",JSON.stringify(stateData));
+  stateData.notices.unshift(v);localStorage.setItem("GITE_V4_DATA",JSON.stringify(stateData));
   document.getElementById("newNoticeTxt").value="";renderTicker();refreshAdminUI();
 }
 function delNotice(i){
-  stateData.notices.splice(i,1);localStorage.setItem("GITE_V2_DATA",JSON.stringify(stateData));
+  stateData.notices.splice(i,1);localStorage.setItem("GITE_V4_DATA",JSON.stringify(stateData));
   renderTicker();refreshAdminUI();
 }
-function saveNames(){
+function saveAllEdits(){
   stateData.principal.name=document.getElementById("edPrin").value.trim()||stateData.principal.name;
-  stateData.union[0].name=document.getElementById("edChair").value.trim()||stateData.union[0].name;
-  localStorage.setItem("GITE_V2_DATA",JSON.stringify(stateData));renderDirectory();alert("Directory updated successfully.");
+  stateData.union.forEach((u,i)=>{const v=document.getElementById("edU"+i).value.trim();if(v)u.name=v});
+  localStorage.setItem("GITE_V4_DATA",JSON.stringify(stateData));renderDirectory();alert("Updated successfully!");
+}
+function exportDataJS(){
+  const txt="const PORTAL_DATA = "+JSON.stringify(stateData,null,2)+";";
+  navigator.clipboard.writeText(txt).then(()=>alert("Updated data.js copied! Paste it into GitHub data.js to publish for everyone."));
 }
 
 if('serviceWorker' in navigator){

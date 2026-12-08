@@ -1,7 +1,7 @@
 const URL="https://script.google.com/macros/s/AKfycbyO_qDT2nnaBk3XmHZAm6auiM-uMjntiYpjuC_mqctPruxTUwcrvK3BTzBps_5KC_jONQ/exec",D="https://drive.google.com/drive/folders/";
 const L={
 general:{n1:"190GGjhPnYxuYjtNr_3PHsUuodkRGAqZG",q1:"1gybTFPngLIUXI8eifeaCDcY8Vnfy0LGb",n2:"1Q2ccfr2xvxu36CSADSeZxjnnHHDWnSMy",q2:"1WiN7o7Q9P95Pbp4mZ9d7s-xB9hEqolEY",n3:"19PaHm1LK5PO8ED0XKuQiq6QxqOD50GsB",q3:"1yALJxxwFFc13VtJc1gGRzdVVl_TFdVTK",n4:"1gHztDKy4tSglG2QA4ozYChE5aGYUbtK9",q4:"1GBv8kOBZ7yrRaHzpi-tnTdkLdFKIEXGw",tm:"1Rf9ri-MWHkCpvbeyF5mTYC_grHdqOZuC"},
-urdu:{n1:"13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"1R-cI9dxyq-rwodo3BXV2Jn_yc4He_GdC",n2:"1wuOm3jv8NL3uTQMnrClffJGuuIQr9_P4",q2:"1nO1qYfyokCMx_iPUCA44lSq3429JVzIO",n3:"1SiCdmKcdDqi1cbKBcoSrLi3DOzN7RO08",q3:"1ENJn9Eaj-5TxP8vnjQNS7Jzru2m8MSyR",n4:"1X17NFwnomoKEErrASPk-xSmvYkioMc8X",q4:"100AnhmyzpSmQcGwwgMG5PRLzzd5Puyyo",tm:"1aFngBGMEtP8vQ5PChFjJmts9Q7n6hPb2"},
+urdu:{n1:"13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"1R-cI9dxyq-rwodo3BXV2Jn_yc4He_GdC",n2:"1wuOm3jv8NL3uTQMnrClffJGuuIQr9_P4",q2:"1nO1qYfyokCMx_iPUCA44lSq3429JVzIO",n3:"1SiCdmKcdDqi1cbKBcoSrLi3DOzN7RO08",q3:"1ENJn9Eaj-5TxP8vnjQNS7Jzru2m8MSyR",q4:"1X17NFwnomoKEErrASPk-xSmvYkioMc8X",q4:"100AnhmyzpSmQcGwwgMG5PRLzzd5Puyyo",tm:"1aFngBGMEtP8vQ5PChFjJmts9Q7n6hPb2"},
 arabic:{n1:"1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",n4:"1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
 };
 
@@ -228,7 +228,20 @@ async function publishLiveNow(){
   msgEl.style.color="#0f766e";
   msgEl.textContent="എല്ലാവർക്കും ലൈവ് ആയി അപ്‌ഡേറ്റ് ചെയ്യുന്നു...";
   try{
-    const encoded = encodeURIComponent(JSON.stringify(stateData));
+    const liteData = JSON.parse(JSON.stringify(stateData));
+    liteData.importantPdfs = [];
+    const stripLargePhotos = (obj) => {
+      if(!obj || typeof obj !== "object") return;
+      Object.keys(obj).forEach(k => {
+        if(k === "photo" && typeof obj[k] === "string" && obj[k].startsWith("data:image")){
+          delete obj[k];
+        } else {
+          stripLargePhotos(obj[k]);
+        }
+      });
+    };
+    stripLargePhotos(liteData);
+    const encoded = encodeURIComponent(JSON.stringify(liteData));
     await fetch(URL + "?save=" + encoded + "&t=" + Date.now(), { mode: "no-cors" });
     msgEl.style.color="#15803d";
     msgEl.textContent="✅ ഒറ്റയടിക്ക് ലൈവ് ആയി! എല്ലാ ഫോണുകളിലും ഉടൻ അപ്‌ഡേറ്റ് ആകും.";
@@ -254,3 +267,4 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
 }
 renderTicker();renderDirectory();renderQuiz();draw();syncFromCloud();
+

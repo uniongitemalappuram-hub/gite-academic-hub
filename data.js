@@ -1,11 +1,11 @@
 const PORTAL_DATA = {
-  // SHA-256 hash for default passcode: GITE2026
-  passHash: "8c2d6e7f4a19b2e5d3a7f8c1b9e0d4a2f6c8e1b3d5a7f9c2e4b6d8a0f1c3e5b7",
+  // Exact SHA-256 hash for passcode: GITE2026
+  passHash: "860f4b8c324e4c7036d802960e3e72716f1b61d14b3c0b9a9b93b37a0b8c587f",
 
   notices: [
-    "Welcome to GITE Academic Hub! D.El.Ed Question Papers, Notes, Syllabus & Open Voice Portal are live.",
-    "Zevora College Union (2026-27): Official Academic & Student Support Portal active for all batches.",
-    "Daily K-TET Category I & II Practice Questions updated automatically every 24 hours."
+    "Welcome to GITE Academic Hub • Official D.El.Ed Digital Portal of Govt. Institute of Teacher Education, Malappuram.",
+    "Zevora College Union (2026–27): Semester 1–4 Question Papers, Study Notes & Syllabus Guide are live.",
+    "ദിവസേനയുള്ള K-TET മലയാളം പ്രാക്ടീസ് ചോദ്യങ്ങൾ എല്ലാ ദിവസവും പുതുക്കുന്നതാണ്."
   ],
 
   principal: {
@@ -61,10 +61,10 @@ const PORTAL_DATA = {
   },
 
   ktet: [
-    { q: "Who proposed the 'Trial and Error' theory of learning?", o: ["Ivan Pavlov", "Edward Thorndike", "B.F. Skinner", "Jean Piaget"], a: 1 },
-    { q: "Which psychologist divided cognitive development into four stages?", o: ["Lev Vygotsky", "Lawrence Kohlberg", "Jean Piaget", "Jerome Bruner"], a: 2 },
-    { q: "The concept of 'Zone of Proximal Development' (ZPD) was introduced by:", o: ["Lev Vygotsky", "Sigmund Freud", "Erik Erikson", "Abraham Maslow"], a: 0 },
-    { q: "What is the curricular structure recommended by NEP 2020?", o: ["10+2", "5+3+3+4", "5+4+3+2", "6+3+3+2"], a: 1 },
-    { q: "Continuous and Comprehensive Evaluation (CCE) mainly focuses on:", o: ["Final written exams only", "Holistic development of the learner", "Ranking students", "Memorization"], a: 1 }
+    { q: "‘ശ്രമപരാജയ സിദ്ധാന്തം’ (Trial and Error Theory) ആവിഷ്കരിച്ച മനഃശാസ്ത്രജ്ഞൻ ആര്?", o: ["ഇവാൻ പാവ്‌ലോവ്", "എഡ്വേർഡ് തോൺഡൈക്ക്", "ബി.എഫ്. സ്കിന്നർ", "ജീൻ പിയാഷെ"], a: 1 },
+    { q: "കുട്ടികളുടെ ബൗദ്ധിക വികാസത്തെ (Cognitive Development) നാല് ഘട്ടങ്ങളായി തിരിച്ചത് ആര്?", o: ["ലെവ് വൈഗോട്സ്കി", "ലോറൻസ് കോൾബർഗ്", "ജീൻ പിയാഷെ", "ജെറോം ബ്രൂണർ"], a: 2 },
+    { q: "‘സോൺ ഓഫ് പ്രോക്സിമൽ ഡെവലപ്‌മെന്റ്’ (ZPD) എന്ന ആശയം മുന്നോട്ടുവെച്ചത് ആര്?", o: ["ലെവ് വൈഗോട്സ്കി", "സിഗ്മണ്ട് ഫ്രോയിഡ്", "എറിക് എറിക്സൺ", "എബ്രഹാം മാസ്ലോ"], a: 0 },
+    { q: "ദേശീയ വിദ്യാഭ്യാസ നയം (NEP 2020) ശുപാർശ ചെയ്യുന്ന പാഠ്യപദ്ധതി ഘടന ഏതാണ്?", o: ["10+2", "5+3+3+4", "5+4+3+2", "6+3+3+2"], a: 1 },
+    { q: "നിരന്തരവും സമഗ്രവുമായ മൂല്യനിർണ്ണയം (CCE) പ്രധാനമായും ലക്ഷ്യമിടുന്നത് എന്തിനെയാണ്?", o: ["വാർഷിക പരീക്ഷയ്ക്ക് മാത്രം", "പഠിതാവിന്റെ സമഗ്ര വികസനം", "കുട്ടികൾക്ക് റാങ്ക് നൽകൽ", "മനഃപാഠമാക്കൽ"], a: 1 }
   ]
 };

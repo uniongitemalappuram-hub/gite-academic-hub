@@ -83,7 +83,7 @@
         </div>
         <div class="res-card" onclick="switchMode('ktet')" style="cursor:pointer;border-left:4px solid #d97706">
           <div><span class="sem-badge green">DAILY PRACTICE</span><h3 style="margin-top:.5rem">K-TET മലയാളം ക്വിസ്</h3><p>K-TET Category I & II പരീക്ഷകൾക്കായി ദിവസവും പുതുക്കുന്ന മലയാളം ചോദ്യങ്ങൾ.</p></div>
-          <span class="open-btn">Start Quiz Now →</span>
+          <span class="open-btn">Start Daily Quiz →</span>
         </div>
         <div class="res-card" onclick="switchMode('voice')" style="cursor:pointer;border-left:4px solid var(--v)">
           <div><span class="sem-badge purple">STUDENT SUPPORT</span><h3 style="margin-top:.5rem">Open Voice & RTI</h3><p>100% Anonymous student feedback portal, RTI & Anti-Ragging Helpline info.</p></div>
@@ -132,7 +132,7 @@
   <div id="viewKtet" class="hidden">
     <section class="quiz-box">
       <div class="q-head"><h2 style="font-size:1.05rem;font-weight:800">ദിവസേനയുള്ള K-TET മലയാളം ക്വിസ്</h2><span class="q-date" id="quizDate">Today's Set</span></div>
-      <p style="font-size:.78rem;color:var(--m);margin-bottom:.6rem">K-TET Category I & II പരീക്ഷകൾക്കായി എല്ലാ ദിവസവും പുതിയ ചോദ്യങ്ങൾ ഇവിടെ ലഭ്യമാകും.</p>
+      <p style="font-size:.78rem;color:var(--m);margin-bottom:.6rem">എല്ലാ ദിവസവും തീയതി അനുസരിച്ച് പുതിയ ചോദ്യങ്ങൾ ഇവിടെ തനിയെ മാറി വരുന്നതാണ്.</p>
       <div id="quizBody"></div>
       <button type="button" class="sub-btn" style="margin-top:.6rem" onclick="checkQuiz()">മാർക്ക് പരിശോധിക്കുക (Check Score)</button>
       <div id="quizScore" style="margin-top:.8rem;font-weight:800;font-size:.9rem;color:var(--t);text-align:center"></div>
@@ -197,12 +197,12 @@
   </div>
 </div>
 
-<!-- FULL STAFF / ADMIN PANEL -->
+<!-- FULL STAFF / ADMIN PANEL WITH PHOTO UPLOAD -->
 <div class="modal-bg" id="adminModal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-card" style="text-align:left">
     <h3 style="text-align:center">Staff / Admin Control Panel</h3>
     <div id="admLoginBox">
-      <p style="text-align:center">Enter Staff Passcode to edit names, notices & union members.</p>
+      <p style="text-align:center">Enter Staff Passcode to edit names, upload photos & manage notices.</p>
       <input type="password" id="admPass" class="fc" placeholder="Enter Passcode" style="margin-bottom:.8rem">
       <button type="button" class="sub-btn" onclick="verifyAdmin()">Unlock Dashboard</button>
       <p id="admErr" style="color:#dc2626;font-size:.76rem;margin-top:.5rem;text-align:center"></p>
@@ -215,11 +215,14 @@
       </div>
       <div id="admNoticeList" style="margin-bottom:.9rem"></div>
 
-      <label style="font-size:.76rem;font-weight:800">2. Edit Principal & Union Names</label>
-      <input type="text" id="edPrin" class="fc" placeholder="Principal Name" style="margin:.35rem 0">
-      <div id="admUnionInputs"></div>
+      <label style="font-size:.76rem;font-weight:800">2. Edit Principal & Faculties (Name & Photo)</label>
+      <div id="admStaffBox" style="margin:.4rem 0 .8rem"></div>
+
+      <label style="font-size:.76rem;font-weight:800">3. Edit Union Representatives (Name & Photo)</label>
+      <div id="admUnionInputs" style="margin:.4rem 0"></div>
+
       <button type="button" class="sub-btn" style="margin-top:.5rem" onclick="saveAllEdits()">Save All Changes</button>
-      <button type="button" class="sub-btn" style="margin-top:.5rem;background:#0f766e" onclick="exportDataJS()">Copy Updated data.js for GitHub</button>
+      <button type="button" class="sub-btn" style="margin-top:.5rem;background:#0f766e" onclick="exportDataJS()">Copy Updated data.js for Everyone</button>
     </div>
     <div style="text-align:center;margin-top:.9rem">
       <button type="button" class="modal-close" onclick="document.getElementById('adminModal').style.display='none'">Close</button>
@@ -232,7 +235,7 @@
   <p style="margin-top:5px">Zevora College Union (2026–27) • Govt. Institute of Teacher Education, Down Hill, Malappuram</p>
 </footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

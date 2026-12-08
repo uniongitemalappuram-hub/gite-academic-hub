@@ -5,7 +5,7 @@ urdu:{n1:"13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"1R-cI9dxyq-rwodo3BXV2Jn_yc4He_G
 arabic:{n1:"1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",n4:"1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
 };
 
-let stateData = JSON.parse(localStorage.getItem("GITE_PRO_V1")) || PORTAL_DATA;
+let stateData = Object.assign({ importantPdfs: [] }, PORTAL_DATA);
 let dept="general",type="qp",curMode="home",tIdx=0,dailySet=[];
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -38,7 +38,13 @@ function draw(){
   syl.classList.add("hidden");grid.classList.remove("hidden");
   const n=dept[0].toUpperCase()+dept.slice(1),lk=L[dept];
   let a=type==="qp"?[1,2,3,4].map(i=>({k:"q"+i,b:`SEM ${i} QP`,c:"purple",t:`Semester ${i} Question Papers`,s:n+" previous exam papers"})):type==="notes"?[1,2,3,4].map(i=>({k:"n"+i,b:`SEMESTER ${i}`,c:"",t:`Semester ${i} Study Notes`,s:n+" stream lecture notes & PDFs"})):[{k:"tm",b:"PRACTICUM",c:"green",t:"Teaching Manuals & TLM",s:n+" lesson plans & teaching aids"}];
-  grid.innerHTML=a.map(i=>`<div class="res-card"><div><div class="card-top"><span class="sem-badge ${i.c}">${i.b}</span><i class="fa-brands fa-google-drive" style="color:#94a3b8"></i></div><h3>${i.t}</h3><p>${i.s}</p></div><a href="${D+lk[i.k]}" target="_blank" class="open-btn">Open Google Drive →</a></div>`).join("");
+  let cards = a.map(i=>`<div class="res-card"><div><div class="card-top"><span class="sem-badge ${i.c}">${i.b}</span><i class="fa-brands fa-google-drive" style="color:#94a3b8"></i></div><h3>${i.t}</h3><p>${i.s}</p></div><a href="${D+lk[i.k]}" target="_blank" class="open-btn">Open Google Drive →</a></div>`);
+  if(stateData.importantPdfs && stateData.importantPdfs.length){
+    stateData.importantPdfs.forEach(p=>{
+      cards.unshift(`<div class="res-card" style="border-left:4px solid #0f766e"><div><div class="card-top"><span class="sem-badge green">IMPORTANT PDF</span><i class="fa-solid fa-file-pdf" style="color:#dc2626"></i></div><h3>${esc(p.title)}</h3><p>Uploaded via Staff Panel</p></div><a href="${esc(p.url)}" target="_blank" download="${esc(p.name||'document.pdf')}" class="open-btn">Open / Download PDF →</a></div>`);
+    });
+  }
+  grid.innerHTML=cards.join("");
 }
 
 function cardHTML(p,isPrin=false){
@@ -107,9 +113,25 @@ function handlePhotoUpload(input, targetObj){
       const min = Math.min(img.width, img.height);
       ctx.drawImage(img, (img.width-min)/2, (img.height-min)/2, min, min, 0, 0, size, size);
       targetObj.photo = canvas.toDataURL("image/jpeg", 0.78);
-      alert("ഫോട്ടോ തിരഞ്ഞെടുത്തു! താഴെയുള്ള 'Save All Changes' അമർത്തുക.");
+      alert("ഫോട്ടോ തിരഞ്ഞെടുത്തു! താഴെയുള്ള 'Publish Live to Everyone' അമർത്തുക.");
     };
     img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handlePdfUpload(input){
+  const file = input.files[0];
+  if(!file) return;
+  const titleInput = document.getElementById("pdfTitleTxt");
+  const title = (titleInput && titleInput.value.trim()) || file.name.replace(/\.pdf$/i, "");
+  const reader = new FileReader();
+  reader.onload = function(e){
+    if(!stateData.importantPdfs) stateData.importantPdfs = [];
+    stateData.importantPdfs.unshift({ title: title, name: file.name, url: e.target.result });
+    if(titleInput) titleInput.value = "";
+    input.value = "";
+    alert("PDF ചേർത്തു! താഴെയുള്ള 'Publish Live to Everyone' അമർത്തുക.");
   };
   reader.readAsDataURL(file);
 }
@@ -141,28 +163,66 @@ function refreshAdminUI(){
       <input type="file" accept="image/*" onchange="handlePhotoUpload(this, stateData.union[${i}])" style="font-size:.72rem">
     </div>
   `).join("");
+  const dash = document.getElementById("admDashBox");
+  if(!document.getElementById("pdfUploadSec")){
+    const sec = document.createElement("div");
+    sec.id = "pdfUploadSec";
+    sec.style.marginTop = ".8rem";
+    sec.innerHTML = `<label style="font-size:.76rem;font-weight:800">4. Upload Important PDF</label>
+      <input type="text" id="pdfTitleTxt" class="fc" placeholder="PDF പേര് (ഉദാ: Exam Timetable)..." style="margin:.35rem 0 .4rem;padding:6px 9px;font-size:.8rem">
+      <input type="file" accept="application/pdf" onchange="handlePdfUpload(this)" style="font-size:.74rem;margin-bottom:.6rem">
+      <button type="button" class="sub-btn" style="background:#0f766e" onclick="publishLiveNow()">Publish Live to Everyone</button>
+      <div id="livePubMsg" style="font-size:.75rem;margin-top:.45rem;font-weight:700;text-align:center"></div>`;
+    dash.appendChild(sec);
+  }
 }
+
 function addNotice(){
   const v=document.getElementById("newNoticeTxt").value.trim();if(!v)return;
-  stateData.notices.unshift(v);localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
-  document.getElementById("newNoticeTxt").value="";renderTicker();refreshAdminUI();
+  stateData.notices.unshift(v);document.getElementById("newNoticeTxt").value="";renderTicker();refreshAdminUI();
 }
 function delNotice(i){
-  stateData.notices.splice(i,1);localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
-  renderTicker();refreshAdminUI();
+  stateData.notices.splice(i,1);renderTicker();refreshAdminUI();
 }
 function saveAllEdits(){
   const staff = allStaffList();
-  staff.forEach((p,i)=>{const v=document.getElementById("edStf"+i).value.trim();if(v)p.name=v});
-  stateData.union.forEach((u,i)=>{const v=document.getElementById("edU"+i).value.trim();if(v)u.name=v});
-  localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));renderDirectory();alert("എല്ലാ പേരുകളും ഫോട്ടോകളും സേവ് ചെയ്തു!");
+  staff.forEach((p,i)=>{const el=document.getElementById("edStf"+i);if(el&&el.value.trim())p.name=el.value.trim()});
+  stateData.union.forEach((u,i)=>{const el=document.getElementById("edU"+i);if(el&&el.value.trim())u.name=el.value.trim()});
+  renderDirectory();draw();
 }
-function exportDataJS(){
-  const txt="const PORTAL_DATA = "+JSON.stringify(stateData,null,2)+";";
-  navigator.clipboard.writeText(txt).then(()=>alert("Updated data.js copied! GitHub-ലെ data.js തുറന്ന് പഴയത് മാറ്റി ഇത് പേസ്റ്റ് ചെയ്ത് സേവ് ചെയ്യുക."));
+
+async function publishLiveNow(){
+  saveAllEdits();
+  const msgEl = document.getElementById("livePubMsg");
+  msgEl.style.color="#0f766e";
+  msgEl.textContent="എല്ലാവർക്കും ലൈവ് ആയി അപ്‌ഡേറ്റ് ചെയ്യുന്നു...";
+  try{
+    await fetch(URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"savePortal",payload:stateData})
+    });
+    msgEl.style.color="#15803d";
+    msgEl.textContent="✅ ഒറ്റയടിക്ക് ലൈവ് ആയി! എല്ലാ ഫോണുകളിലും ഉടൻ അപ്‌ഡേറ്റ് ആകും.";
+  }catch(e){
+    msgEl.style.color="#dc2626";
+    msgEl.textContent="❌ അയക്കാൻ കഴിഞ്ഞില്ല. നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.";
+  }
+}
+
+async function syncFromCloud(){
+  try{
+    const res = await fetch(URL + "?t=" + Date.now());
+    const remote = await res.json();
+    if(remote && remote.notices && remote.principal){
+      stateData = Object.assign({ importantPdfs: [] }, remote);
+      renderTicker();renderDirectory();renderQuiz();draw();
+    }
+  }catch(e){}
 }
 
 if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
 }
-renderTicker();renderDirectory();renderQuiz();draw();
+renderTicker();renderDirectory();renderQuiz();draw();syncFromCloud();

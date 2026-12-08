@@ -5,7 +5,7 @@ urdu:{n1:"13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"1R-cI9dxyq-rwodo3BXV2Jn_yc4He_G
 arabic:{n1:"1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",n4:"1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
 };
 
-let stateData = JSON.parse(localStorage.getItem("GITE_V4_DATA")) || PORTAL_DATA;
+let stateData = JSON.parse(localStorage.getItem("GITE_PRO_V1")) || PORTAL_DATA;
 let dept="general",type="qp",curMode="home",tIdx=0,dailySet=[];
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -85,39 +85,84 @@ function sendMsg(e){
 
 function openAdmin(){document.getElementById("adminModal").style.display="flex"}
 function verifyAdmin(){
-  const v = document.getElementById("admPass").value.trim();
-  if(btoa(v) === "R0lURTIwMjY="){
+  const v = document.getElementById("admPass").value.trim().toUpperCase();
+  if(v === "GITE2026"){
     document.getElementById("admLoginBox").classList.add("hidden");
     document.getElementById("admDashBox").classList.remove("hidden");
     refreshAdminUI();
   }else{document.getElementById("admErr").textContent="Invalid passcode"}
 }
+
+function handlePhotoUpload(input, targetObj){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement("canvas");
+      const size = 180;
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const min = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width-min)/2, (img.height-min)/2, min, min, 0, 0, size, size);
+      targetObj.photo = canvas.toDataURL("image/jpeg", 0.78);
+      alert("ഫോട്ടോ തിരഞ്ഞെടുത്തു! താഴെയുള്ള 'Save All Changes' അമർത്തുക.");
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function allStaffList(){
+  return [
+    stateData.principal,
+    ...stateData.faculty.general,
+    ...stateData.faculty.language.arabic,
+    ...stateData.faculty.language.urdu,
+    ...stateData.faculty.language.general
+  ];
+}
+
 function refreshAdminUI(){
   document.getElementById("admNoticeList").innerHTML=stateData.notices.map((n,i)=>`<div class="adm-row"><span>${esc(n)}</span><button type="button" class="del-btn" onclick="delNotice(${i})">Del</button></div>`).join("");
-  document.getElementById("edPrin").value=stateData.principal.name;
-  document.getElementById("admUnionInputs").innerHTML=stateData.union.map((u,i)=>`<input type="text" id="edU${i}" class="fc" value="${esc(u.name)}" placeholder="${esc(u.role)}" style="margin-bottom:5px;padding:7px 10px;font-size:.8rem">`).join("");
+  const staff = allStaffList();
+  document.getElementById("admStaffBox").innerHTML = staff.map((p,i)=>`
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:8px;border-radius:9px;margin-bottom:6px">
+      <div style="font-size:.68rem;color:#64748b;font-weight:700;margin-bottom:3px">${esc(p.role)}</div>
+      <input type="text" id="edStf${i}" class="fc" value="${esc(p.name)}" style="padding:6px 9px;font-size:.8rem;margin-bottom:4px">
+      <input type="file" accept="image/*" onchange="handlePhotoUpload(this, allStaffList()[${i}])" style="font-size:.72rem">
+    </div>
+  `).join("");
+  document.getElementById("admUnionInputs").innerHTML=stateData.union.map((u,i)=>`
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:8px;border-radius:9px;margin-bottom:6px">
+      <div style="font-size:.68rem;color:#64748b;font-weight:700;margin-bottom:3px">${esc(u.role)}</div>
+      <input type="text" id="edU${i}" class="fc" value="${esc(u.name)}" style="padding:6px 9px;font-size:.8rem;margin-bottom:4px">
+      <input type="file" accept="image/*" onchange="handlePhotoUpload(this, stateData.union[${i}])" style="font-size:.72rem">
+    </div>
+  `).join("");
 }
 function addNotice(){
   const v=document.getElementById("newNoticeTxt").value.trim();if(!v)return;
-  stateData.notices.unshift(v);localStorage.setItem("GITE_V4_DATA",JSON.stringify(stateData));
+  stateData.notices.unshift(v);localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
   document.getElementById("newNoticeTxt").value="";renderTicker();refreshAdminUI();
 }
 function delNotice(i){
-  stateData.notices.splice(i,1);localStorage.setItem("GITE_V4_DATA",JSON.stringify(stateData));
+  stateData.notices.splice(i,1);localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
   renderTicker();refreshAdminUI();
 }
 function saveAllEdits(){
-  stateData.principal.name=document.getElementById("edPrin").value.trim()||stateData.principal.name;
+  const staff = allStaffList();
+  staff.forEach((p,i)=>{const v=document.getElementById("edStf"+i).value.trim();if(v)p.name=v});
   stateData.union.forEach((u,i)=>{const v=document.getElementById("edU"+i).value.trim();if(v)u.name=v});
-  localStorage.setItem("GITE_V4_DATA",JSON.stringify(stateData));renderDirectory();alert("Updated successfully!");
+  localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));renderDirectory();alert("എല്ലാ പേരുകളും ഫോട്ടോകളും സേവ് ചെയ്തു!");
 }
 function exportDataJS(){
   const txt="const PORTAL_DATA = "+JSON.stringify(stateData,null,2)+";";
-  navigator.clipboard.writeText(txt).then(()=>alert("Updated data.js copied! Paste it into GitHub data.js to publish for everyone."));
+  navigator.clipboard.writeText(txt).then(()=>alert("Updated data.js copied! GitHub-ലെ data.js തുറന്ന് പഴയത് മാറ്റി ഇത് പേസ്റ്റ് ചെയ്ത് സേവ് ചെയ്യുക."));
 }
 
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').then(r=>r.update());
-  navigator.serviceWorker.addEventListener('controllerchange',()=>window.location.reload());
+  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
 }
 renderTicker();renderDirectory();renderQuiz();draw();

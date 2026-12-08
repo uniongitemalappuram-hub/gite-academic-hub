@@ -228,12 +228,8 @@ async function publishLiveNow(){
   msgEl.style.color="#0f766e";
   msgEl.textContent="എല്ലാവർക്കും ലൈവ് ആയി അപ്‌ഡേറ്റ് ചെയ്യുന്നു...";
   try{
-    await fetch(URL,{
-      method:"POST",
-      mode:"no-cors",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"savePortal",payload:stateData})
-    });
+    const encoded = encodeURIComponent(JSON.stringify(stateData));
+    await fetch(URL + "?save=" + encoded + "&t=" + Date.now(), { mode: "no-cors" });
     msgEl.style.color="#15803d";
     msgEl.textContent="✅ ഒറ്റയടിക്ക് ലൈവ് ആയി! എല്ലാ ഫോണുകളിലും ഉടൻ അപ്‌ഡേറ്റ് ആകും.";
   }catch(e){
@@ -258,4 +254,3 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
 }
 renderTicker();renderDirectory();renderQuiz();draw();syncFromCloud();
-  

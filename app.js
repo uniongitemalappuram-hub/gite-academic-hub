@@ -2,10 +2,23 @@ const URL="https://script.google.com/macros/s/AKfycbyO_qDT2nnaBk3XmHZAm6auiM-uMj
 const L={
 general:{n1:"190GGjhPnYxuYjtNr_3PHsUuodkRGAqZG",q1:"1gybTFPngLIUXI8eifeaCDcY8Vnfy0LGb",n2:"1Q2ccfr2xvxu36CSADSeZxjnnHHDWnSMy",q2:"1WiN7o7Q9P95Pbp4mZ9d7s-xB9hEqolEY",n3:"19PaHm1LK5PO8ED0XKuQiq6QxqOD50GsB",q3:"1yALJxxwFFc13VtJc1gGRzdVVl_TFdVTK",n4:"1gHztDKy4tSglG2QA4ozYChE5aGYUbtK9",q4:"1GBv8kOBZ7yrRaHzpi-tnTdkLdFKIEXGw",tm:"1Rf9ri-MWHkCpvbeyF5mTYC_grHdqOZuC"},
 urdu:{n1:"13O9e3aeHfEQQeynpc-yspokO2evPGrFO",q1:"1R-cI9dxyq-rwodo3BXV2Jn_yc4He_GdC",n2:"1wuOm3jv8NL3uTQMnrClffJGuuIQr9_P4",q2:"1nO1qYfyokCMx_iPUCA44lSq3429JVzIO",n3:"1SiCdmKcdDqi1cbKBcoSrLi3DOzN7RO08",q3:"1ENJn9Eaj-5TxP8vnjQNS7Jzru2m8MSyR",n4:"1X17NFwnomoKEErrASPk-xSmvYkioMc8X",q4:"100AnhmyzpSmQcGwwgMG5PRLzzd5Puyyo",tm:"1aFngBGMEtP8vQ5PChFjJmts9Q7n6hPb2"},
-arabic:{n1:"1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",n4:"1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
+arabic:{n1:"1OCXOrEc3gpjJ7yvFi9s4yOG8ydGV561u",q1:"1qO2XHfSLN5bwYFdz4IPqmjfgZfFtRRvz",n2:"1jL6pGnWPXxCnbsj5We3vYmIBUvHEyrNg",q2:"1HSNVuOYXgodSDl4OagKmhxKehfH1iF8J",n3:"1aDpsY-xkEuAI_uP2uBu6E3MAO4A_YpTk",q3:"17BGOIszF96_UWaX8E4FrnpIULwh_xmBs",q4:"1wZlz3Uu1cjgZl8ZgYZUGrBx-4b8ubJ9h",q4:"1Kas-FYL2yeKi5-MeRve2KPh0UymjYkZ3",tm:"1sU8KFTViyNeUj_9W_qIGO4g-qBJlsL_Q"}
 };
 
-let stateData = Object.assign({ importantPdfs: [] }, PORTAL_DATA);
+function loadInitialData(){
+  try{
+    const raw = localStorage.getItem("GITE_PRO_V1") || localStorage.getItem("GITE_PORTAL_DATA");
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.principal && parsed.notices){
+        return Object.assign({ importantPdfs: [] }, parsed);
+      }
+    }
+  }catch(e){}
+  return Object.assign({ importantPdfs: [] }, PORTAL_DATA);
+}
+
+let stateData = loadInitialData();
 let dept="general",type="qp",curMode="home",tIdx=0,dailySet=[];
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -113,6 +126,7 @@ function handlePhotoUpload(input, targetObj){
       const min = Math.min(img.width, img.height);
       ctx.drawImage(img, (img.width-min)/2, (img.height-min)/2, min, min, 0, 0, size, size);
       targetObj.photo = canvas.toDataURL("image/jpeg", 0.78);
+      localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
       alert("ഫോട്ടോ തിരഞ്ഞെടുത്തു! താഴെയുള്ള 'Publish Live to Everyone' അമർത്തുക.");
     };
     img.src = e.target.result;
@@ -129,6 +143,7 @@ function handlePdfUpload(input){
   reader.onload = function(e){
     if(!stateData.importantPdfs) stateData.importantPdfs = [];
     stateData.importantPdfs.unshift({ title: title, name: file.name, url: e.target.result });
+    localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
     if(titleInput) titleInput.value = "";
     input.value = "";
     alert("PDF ചേർത്തു! താഴെയുള്ള 'Publish Live to Everyone' അമർത്തുക.");
@@ -144,6 +159,14 @@ function allStaffList(){
     ...stateData.faculty.language.urdu,
     ...stateData.faculty.language.general
   ];
+}
+
+function hideLegacyExportBtn(){
+  const dash = document.getElementById("admDashBox");
+  if(!dash) return;
+  dash.querySelectorAll("button").forEach(btn=>{
+    if(btn.textContent && btn.textContent.toLowerCase().includes("data.js")) btn.style.display="none";
+  });
 }
 
 function refreshAdminUI(){
@@ -163,6 +186,7 @@ function refreshAdminUI(){
       <input type="file" accept="image/*" onchange="handlePhotoUpload(this, stateData.union[${i}])" style="font-size:.72rem">
     </div>
   `).join("");
+  hideLegacyExportBtn();
   const dash = document.getElementById("admDashBox");
   if(!document.getElementById("pdfUploadSec")){
     const sec = document.createElement("div");
@@ -179,15 +203,18 @@ function refreshAdminUI(){
 
 function addNotice(){
   const v=document.getElementById("newNoticeTxt").value.trim();if(!v)return;
-  stateData.notices.unshift(v);document.getElementById("newNoticeTxt").value="";renderTicker();refreshAdminUI();
+  stateData.notices.unshift(v);localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
+  document.getElementById("newNoticeTxt").value="";renderTicker();refreshAdminUI();
 }
 function delNotice(i){
-  stateData.notices.splice(i,1);renderTicker();refreshAdminUI();
+  stateData.notices.splice(i,1);localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
+  renderTicker();refreshAdminUI();
 }
 function saveAllEdits(){
   const staff = allStaffList();
   staff.forEach((p,i)=>{const el=document.getElementById("edStf"+i);if(el&&el.value.trim())p.name=el.value.trim()});
   stateData.union.forEach((u,i)=>{const el=document.getElementById("edU"+i);if(el&&el.value.trim())u.name=el.value.trim()});
+  localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
   renderDirectory();draw();
 }
 
@@ -217,6 +244,7 @@ async function syncFromCloud(){
     const remote = await res.json();
     if(remote && remote.notices && remote.principal){
       stateData = Object.assign({ importantPdfs: [] }, remote);
+      localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
       renderTicker();renderDirectory();renderQuiz();draw();
     }
   }catch(e){}

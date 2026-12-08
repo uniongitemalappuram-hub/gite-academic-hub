@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#0a192f">
 <meta name="google-site-verification" content="hrYclxAOM7HwW9wJHxLcRIMGK25qaK0gcifGhCvnOaU" />
+<meta name="application-name" content="GITE Malappuram">
 <meta name="description" content="Official D.El.Ed Student Portal & Academic Hub of Government Institute of Teacher Education (GITE), Down Hill, Malappuram.">
+<meta property="og:site_name" content="GITE Malappuram">
 <meta property="og:title" content="GITE Academic Hub | Govt. Institute of Teacher Education, Malappuram">
 <meta property="og:image" content="https://uniongitemalappuram-hub.github.io/gite-academic-hub/logo.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="48x48" href="logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+<link rel="shortcut icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"GITE Malappuram","alternateName":"GITE Academic Hub","url":"https://uniongitemalappuram-hub.github.io/gite-academic-hub/"}
+</script>
 <title>GITE Academic Hub | Govt. Institute of Teacher Education, Malappuram</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,7 +26,7 @@
 <body>
 
 <nav class="navbar">
-  <div class="brand">
+  <div class="brand" onclick="switchMode('home')">
     <img src="logo.png" alt="GITE Logo" class="brand-logo" onerror="this.style.display='none'">
     <div>
       <span class="brand-subtag">Govt. of Kerala • General Education</span>
@@ -40,19 +48,53 @@
 <header class="hero">
   <span class="hero-badge">OFFICIAL D.EL.ED DIGITAL PORTAL</span>
   <h2>Govt. Institute of Teacher Education</h2>
-  <p>Academic resources, syllabus, K-TET practice, faculty directory & anonymous student voice.</p>
+  <p>Down Hill, Malappuram • Empowering Future Educators through Digital Academic Excellence.</p>
 </header>
 
 <main class="container">
   <div class="main-switch">
-    <div class="mode-card active-study" id="btnStudy" onclick="switchMode('study')"><i class="fa-solid fa-book-open-reader"></i><h3>Study Hub</h3><span>Papers & Syllabus</span></div>
-    <div class="mode-card" id="btnFaculty" onclick="switchMode('faculty')"><i class="fa-solid fa-building-columns"></i><h3>Directory</h3><span>Faculty & Union</span></div>
-    <div class="mode-card" id="btnKtet" onclick="switchMode('ktet')"><i class="fa-solid fa-award"></i><h3>K-TET Quiz</h3><span>Daily Practice</span></div>
-    <div class="mode-card" id="btnVoice" onclick="switchMode('voice')"><i class="fa-solid fa-user-secret"></i><h3>Open Voice</h3><span>Anonymous & RTI</span></div>
-    <div class="mode-card" id="btnEvents" onclick="switchMode('events')"><i class="fa-solid fa-images"></i><h3>Events</h3><span>Zevora Gallery</span></div>
+    <div class="mode-card active-home" id="btnHome" onclick="switchMode('home')"><i class="fa-solid fa-house"></i><h3>Home</h3><span>Portal Overview</span></div>
+    <div class="mode-card" id="btnStudy" onclick="switchMode('study')"><i class="fa-solid fa-book-open-reader"></i><h3>Study Hub</h3><span>Papers & Notes</span></div>
+    <div class="mode-card" id="btnFaculty" onclick="switchMode('faculty')"><i class="fa-solid fa-chalkboard-user"></i><h3>Faculties</h3><span>Staff Directory</span></div>
+    <div class="mode-card" id="btnKtet" onclick="switchMode('ktet')"><i class="fa-solid fa-award"></i><h3>K-TET</h3><span>മലയാളം ക്വിസ്</span></div>
+    <div class="mode-card" id="btnVoice" onclick="switchMode('voice')"><i class="fa-solid fa-user-secret"></i><h3>Open Voice</h3><span>Anonymous</span></div>
+    <div class="mode-card" id="btnEvents" onclick="switchMode('events')"><i class="fa-solid fa-images"></i><h3>Campus</h3><span>Events & Union</span></div>
   </div>
 
-  <div id="viewStudy">
+  <!-- PREMIUM HOME PAGE -->
+  <div id="viewHome">
+    <div class="stats-strip">
+      <div class="stat-pill"><strong>3 Streams</strong><span>General • Arabic • Urdu</span></div>
+      <div class="stat-pill"><strong>4 Semesters</strong><span>Papers, Notes & TLM</span></div>
+      <div class="stat-pill"><strong>24×7 Live</strong><span>Open Voice & K-TET</span></div>
+    </div>
+
+    <div class="dir-section" style="border-top:4px solid var(--g)">
+      <div class="sec-title">Welcome to GITE Malappuram</div>
+      <p style="font-size:.84rem;color:#334155;margin-bottom:1.1rem"><strong>Government Institute of Teacher Education (GITE), Down Hill, Malappuram</strong> is a premier teacher training institution under the Department of General Education, Government of Kerala. Access verified D.El.Ed study materials, syllabus guides, daily K-TET preparation, and campus updates in one place.</p>
+      <div class="resource-grid">
+        <div class="res-card" onclick="switchMode('study')" style="cursor:pointer;border-left:4px solid var(--a)">
+          <div><span class="sem-badge">ACADEMIC REPOSITORY</span><h3 style="margin-top:.5rem">D.El.Ed Study Hub</h3><p>Semester 1–4 Question Papers, Study Notes, Teaching Manuals & Syllabus.</p></div>
+          <span class="open-btn">Open Study Materials →</span>
+        </div>
+        <div class="res-card" onclick="switchMode('faculty')" style="cursor:pointer;border-left:4px solid var(--g)">
+          <div><span class="sem-badge" style="background:#fef3c7;color:#92400e">ADMINISTRATION</span><h3 style="margin-top:.5rem">Principal & Faculties</h3><p>Official directory of Head of Institution and General & Language D.El.Ed faculties.</p></div>
+          <span class="open-btn">View Staff Directory →</span>
+        </div>
+        <div class="res-card" onclick="switchMode('ktet')" style="cursor:pointer;border-left:4px solid #d97706">
+          <div><span class="sem-badge green">DAILY PRACTICE</span><h3 style="margin-top:.5rem">K-TET മലയാളം ക്വിസ്</h3><p>K-TET Category I & II പരീക്ഷകൾക്കായി ദിവസവും പുതുക്കുന്ന മലയാളം ചോദ്യങ്ങൾ.</p></div>
+          <span class="open-btn">Start Quiz Now →</span>
+        </div>
+        <div class="res-card" onclick="switchMode('voice')" style="cursor:pointer;border-left:4px solid var(--v)">
+          <div><span class="sem-badge purple">STUDENT SUPPORT</span><h3 style="margin-top:.5rem">Open Voice & RTI</h3><p>100% Anonymous student feedback portal, RTI & Anti-Ragging Helpline info.</p></div>
+          <span class="open-btn">Submit Anonymously →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDY HUB -->
+  <div id="viewStudy" class="hidden">
     <div class="control-box">
       <div class="dept-tabs">
         <button type="button" class="dept-btn active" id="d-general" onclick="setDept('general')">General</button>
@@ -70,6 +112,7 @@
     <div id="syllabusBox" class="syl-box hidden"></div>
   </div>
 
+  <!-- FACULTIES ONLY -->
   <div id="viewFaculty" class="hidden">
     <div class="dir-section"><div class="sec-title">Head of Institution</div><div id="principalSlot"></div></div>
     <div class="dir-section">
@@ -83,26 +126,27 @@
         <div class="lang-col"><span class="lang-pill">General</span><div id="langGenSlot"></div></div>
       </div>
     </div>
-    <div class="dir-section"><div class="sec-title">Zevora College Union (2026–27)</div><div class="people-grid" id="unionSlot"></div></div>
   </div>
 
+  <!-- K-TET MALAYALAM QUIZ -->
   <div id="viewKtet" class="hidden">
     <section class="quiz-box">
-      <div class="q-head"><h2 style="font-size:1.08rem;font-weight:800">Auto-Daily K-TET Practice</h2><span class="q-date" id="quizDate">Today's Set</span></div>
-      <p style="font-size:.78rem;color:var(--m);margin-bottom:.6rem">Questions refresh automatically every day for Category I & II preparation.</p>
+      <div class="q-head"><h2 style="font-size:1.05rem;font-weight:800">ദിവസേനയുള്ള K-TET മലയാളം ക്വിസ്</h2><span class="q-date" id="quizDate">Today's Set</span></div>
+      <p style="font-size:.78rem;color:var(--m);margin-bottom:.6rem">K-TET Category I & II പരീക്ഷകൾക്കായി എല്ലാ ദിവസവും പുതിയ ചോദ്യങ്ങൾ ഇവിടെ ലഭ്യമാകും.</p>
       <div id="quizBody"></div>
-      <button type="button" class="sub-btn" style="margin-top:.6rem" onclick="checkQuiz()">Check Score</button>
-      <div id="quizScore" style="margin-top:.8rem;font-weight:800;font-size:.88rem;color:var(--t);text-align:center"></div>
+      <button type="button" class="sub-btn" style="margin-top:.6rem" onclick="checkQuiz()">മാർക്ക് പരിശോധിക്കുക (Check Score)</button>
+      <div id="quizScore" style="margin-top:.8rem;font-weight:800;font-size:.9rem;color:var(--t);text-align:center"></div>
     </section>
   </div>
 
+  <!-- OPEN VOICE & RTI -->
   <div id="viewVoice" class="hidden">
     <section class="voice-box">
       <div class="ov-head"><h2>Open Voice</h2><span class="anon-badge">100% Anonymous</span></div>
-      <div class="ov-desc">Your name, email, or device details are never collected. Feedback and grievances are delivered confidentially to <strong>Zevora College Union & Institutional Authorities</strong>.</div>
+      <div class="ov-desc">നിങ്ങളുടെ പേരോ, ഇമെയിലോ, ഫോൺ വിവരങ്ങളോ ശേഖരിക്കുന്നതല്ല. അഭിപ്രായങ്ങളും പരാതികളും പൂർണ്ണമായും രഹസ്യമായി <strong>Zevora College Union & Institutional Authorities</strong>-ന് ലഭിക്കുന്നതാണ്.</div>
       <form onsubmit="sendMsg(event)">
         <div class="fg"><label>Category</label><select id="cat" class="fc"><option value="Academic & Classes">Academic & Classes</option><option value="Campus Facilities">Campus Facilities</option><option value="Union Programs & Suggestions">Union Programs & Suggestions</option><option value="General Grievance">General Grievance</option></select></div>
-        <div class="fg"><label>Your Message</label><textarea id="msg" class="fc" placeholder="Write your feedback or grievance freely..." required></textarea></div>
+        <div class="fg"><label>നിങ്ങളുടെ സന്ദേശം</label><textarea id="msg" class="fc" placeholder="നിങ്ങളുടെ അഭിപ്രായങ്ങളോ നിർദ്ദേശങ്ങളോ ഇവിടെ നിർഭയം എഴുതുക..." required></textarea></div>
         <button type="submit" id="sbtn" class="sub-btn">Send Anonymously</button>
         <div id="ok" class="alert-ok"></div>
       </form>
@@ -115,12 +159,18 @@
     </section>
   </div>
 
+  <!-- CAMPUS EVENTS & COMPACT STUDENT UNION -->
   <div id="viewEvents" class="hidden">
     <section class="events-box">
       <div class="ev-head"><h2>Zevora Union Events & Gallery</h2><span class="ev-pill">Live Updates</span></div>
       <iframe class="drive-frame" src="https://drive.google.com/embeddedfolderview?id=1vp9XBM2sHqPTgpGIUo1nNA40Qh1jw2vl#grid"></iframe>
       <div style="text-align:right"><a href="https://drive.google.com/drive/folders/1vp9XBM2sHqPTgpGIUo1nNA40Qh1jw2vl" target="_blank" class="ev-link">Open Full Folder →</a></div>
     </section>
+
+    <div class="dir-section" style="padding:1rem">
+      <div class="sec-title" style="font-size:.8rem;margin-bottom:.7rem">Zevora Student Union Representatives (2026–27)</div>
+      <div id="unionSlot" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px"></div>
+    </div>
   </div>
 
   <div class="quick-links">
@@ -147,26 +197,29 @@
   </div>
 </div>
 
+<!-- FULL STAFF / ADMIN PANEL -->
 <div class="modal-bg" id="adminModal" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-card" style="text-align:left">
     <h3 style="text-align:center">Staff / Admin Control Panel</h3>
     <div id="admLoginBox">
-      <p style="text-align:center">Enter authorized staff passcode to manage live notices & names.</p>
-      <input type="password" id="admPass" class="fc" placeholder="Passcode" style="margin-bottom:.8rem">
+      <p style="text-align:center">Enter Staff Passcode to edit names, notices & union members.</p>
+      <input type="password" id="admPass" class="fc" placeholder="Enter Passcode" style="margin-bottom:.8rem">
       <button type="button" class="sub-btn" onclick="verifyAdmin()">Unlock Dashboard</button>
       <p id="admErr" style="color:#dc2626;font-size:.76rem;margin-top:.5rem;text-align:center"></p>
     </div>
     <div id="admDashBox" class="hidden">
-      <label style="font-size:.76rem;font-weight:800">Publish New Notice</label>
-      <div style="display:flex;gap:6px;margin:.35rem 0 .8rem">
-        <input type="text" id="newNoticeTxt" class="fc" placeholder="Enter notice text...">
+      <label style="font-size:.76rem;font-weight:800">1. Manage Live Notices</label>
+      <div style="display:flex;gap:6px;margin:.35rem 0 .6rem">
+        <input type="text" id="newNoticeTxt" class="fc" placeholder="New notice...">
         <button type="button" class="sub-btn" style="width:auto;padding:0 14px" onclick="addNotice()">Post</button>
       </div>
-      <div id="admNoticeList" style="margin-bottom:1rem"></div>
-      <label style="font-size:.76rem;font-weight:800">Quick Edit Principal / Chairperson</label>
-      <input type="text" id="edPrin" class="fc" style="margin:.35rem 0">
-      <input type="text" id="edChair" class="fc" style="margin-bottom:.6rem">
-      <button type="button" class="sub-btn" onclick="saveNames()">Save Directory Updates</button>
+      <div id="admNoticeList" style="margin-bottom:.9rem"></div>
+
+      <label style="font-size:.76rem;font-weight:800">2. Edit Principal & Union Names</label>
+      <input type="text" id="edPrin" class="fc" placeholder="Principal Name" style="margin:.35rem 0">
+      <div id="admUnionInputs"></div>
+      <button type="button" class="sub-btn" style="margin-top:.5rem" onclick="saveAllEdits()">Save All Changes</button>
+      <button type="button" class="sub-btn" style="margin-top:.5rem;background:#0f766e" onclick="exportDataJS()">Copy Updated data.js for GitHub</button>
     </div>
     <div style="text-align:center;margin-top:.9rem">
       <button type="button" class="modal-close" onclick="document.getElementById('adminModal').style.display='none'">Close</button>

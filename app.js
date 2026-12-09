@@ -31,6 +31,18 @@ let dept="general",type="qp",curMode="home",tIdx=0,dailySet=[];
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
+function resolvePhotoUrl(src, fallbackName, bgHex, fgHex){
+  const fb = `https://ui-avatars.com/api/?background=${bgHex}&color=${fgHex}&bold=true&name=${encodeURIComponent(fallbackName || "Staff")}`;
+  if(!src || typeof src !== "string") return fb;
+  const trimmed = src.trim();
+  if(!trimmed) return fb;
+  const m1 = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  const id = (m1 && m1[1]) || (m2 && m2[1]);
+  if(id) return `https://lh3.googleusercontent.com/d/${id}`;
+  return trimmed;
+}
+
 function switchMode(m,p=true){
   curMode=m;
   ["Home","Study","Faculty","Ktet","Voice","Events"].forEach(x=>{
@@ -72,8 +84,12 @@ function draw(){
 
 function cardHTML(p,isPrin=false){
   const person = p || { name: "", role: "", photo: "" };
-  const av=`https://ui-avatars.com/api/?background=0a192f&color=c59b27&bold=true&name=${encodeURIComponent(person.name || "Staff")}`;
-  return `<div class="person-card ${isPrin?'principal-card':''}"><img src="${esc(person.photo || av)}" alt="${esc(person.name)}" class="avatar" onerror="this.src='${av}'"><h4>${esc(person.name)}</h4><span>${esc(person.role)}</span></div>`;
+  const imgUrl = resolvePhotoUrl(person.photo, person.name, "0a192f", "c59b27");
+  const av = `https://ui-avatars.com/api/?background=0a192f&color=c59b27&bold=true&name=${encodeURIComponent(person.name || "Staff")}`;
+  const imgStyle = isPrin
+    ? "width:92px;height:106px;border-radius:14px;object-fit:cover;object-position:top center;margin:0 auto .5rem;display:block;border:2px solid #c59b27"
+    : "width:76px;height:88px;border-radius:12px;object-fit:cover;object-position:top center;margin:0 auto .45rem;display:block;border:1.5px solid #cbd5e1";
+  return `<div class="person-card ${isPrin?'principal-card':''}"><img src="${esc(imgUrl)}" alt="${esc(person.name)}" style="${imgStyle}" onerror="this.src='${av}'"><h4>${esc(person.name)}</h4><span>${esc(person.role)}</span></div>`;
 }
 
 function renderDirectory(){
@@ -91,8 +107,9 @@ function renderDirectory(){
   if(lgSlot) lgSlot.innerHTML=(lang.general||[]).map(p=>cardHTML(p)).join("");
   const unSlot = document.getElementById("unionSlot");
   if(unSlot) unSlot.innerHTML=(stateData.union||[]).map(p=>{
-    const av=`https://ui-avatars.com/api/?background=0f766e&color=ffffff&bold=true&name=${encodeURIComponent(p.name || "Union")}`;
-    return `<div style="display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;padding:7px 9px;border-radius:10px"><img src="${esc(p.photo || av)}" onerror="this.src='${av}'" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0"><div><div style="font-size:.76rem;font-weight:800;color:#0f172a;line-height:1.2">${esc(p.name)}</div><div style="font-size:.64rem;color:#64748b;font-weight:600">${esc(p.role)}</div></div></div>`;
+    const imgUrl = resolvePhotoUrl(p.photo, p.name, "0f766e", "ffffff");
+    const av = `https://ui-avatars.com/api/?background=0f766e&color=ffffff&bold=true&name=${encodeURIComponent(p.name || "Union")}`;
+    return `<div style="display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;padding:7px 9px;border-radius:10px"><img src="${esc(imgUrl)}" onerror="this.src='${av}'" style="width:36px;height:40px;border-radius:9px;object-fit:cover;object-position:top center;flex-shrink:0"><div><div style="font-size:.76rem;font-weight:800;color:#0f172a;line-height:1.2">${esc(p.name)}</div><div style="font-size:.64rem;color:#64748b;font-weight:600">${esc(p.role)}</div></div></div>`;
   }).join("");
 }
 
@@ -155,14 +172,15 @@ function handlePhotoUpload(input, targetObj){
     const img = new Image();
     img.onload = function(){
       const canvas = document.createElement("canvas");
-      const size = 140;
+      const size = 90;
       canvas.width = size; canvas.height = size;
       const ctx = canvas.getContext("2d");
       const min = Math.min(img.width, img.height);
       ctx.drawImage(img, (img.width-min)/2, (img.height-min)/2, min, min, 0, 0, size, size);
-      targetObj.photo = canvas.toDataURL("image/jpeg", 0.65);
+      targetObj.photo = canvas.toDataURL("image/jpeg", 0.5);
       localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
       renderDirectory();
+      refreshAdminUI();
       alert("ഫോട്ടോ തിരഞ്ഞെടുത്തു! താഴെയുള്ള 'Publish Live to Everyone' അമർത്തുക.");
     };
     img.src = e.target.result;
@@ -220,7 +238,8 @@ function refreshAdminUI(){
   if(sBox) sBox.innerHTML = staff.map((p,i)=>`
     <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:8px;border-radius:9px;margin-bottom:6px">
       <div style="font-size:.68rem;color:#64748b;font-weight:700;margin-bottom:3px">${esc(p.role)}</div>
-      <input type="text" id="edStf${i}" class="fc" value="${esc(p.name)}" style="padding:6px 9px;font-size:.8rem;margin-bottom:4px">
+      <input type="text" id="edStf${i}" class="fc" value="${esc(p.name)}" placeholder="പേര്" style="padding:6px 9px;font-size:.8rem;margin-bottom:4px">
+      <input type="text" id="edStfPhoto${i}" class="fc" value="${esc(p.photo || '')}" placeholder="Google Drive ലിങ്ക് പേസ്റ്റ് ചെയ്യുക..." style="padding:6px 9px;font-size:.76rem;margin-bottom:4px">
       <input type="file" accept="image/*" onchange="handlePhotoUpload(this, allStaffList()[${i}])" style="font-size:.72rem">
     </div>
   `).join("");
@@ -228,7 +247,8 @@ function refreshAdminUI(){
   if(uBox) uBox.innerHTML=(stateData.union||[]).map((u,i)=>`
     <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:8px;border-radius:9px;margin-bottom:6px">
       <div style="font-size:.68rem;color:#64748b;font-weight:700;margin-bottom:3px">${esc(u.role)}</div>
-      <input type="text" id="edU${i}" class="fc" value="${esc(u.name)}" style="padding:6px 9px;font-size:.8rem;margin-bottom:4px">
+      <input type="text" id="edU${i}" class="fc" value="${esc(u.name)}" placeholder="പേര്" style="padding:6px 9px;font-size:.8rem;margin-bottom:4px">
+      <input type="text" id="edUPhoto${i}" class="fc" value="${esc(u.photo || '')}" placeholder="Google Drive ലിങ്ക് പേസ്റ്റ് ചെയ്യുക..." style="padding:6px 9px;font-size:.76rem;margin-bottom:4px">
       <input type="file" accept="image/*" onchange="handlePhotoUpload(this, stateData.union[${i}])" style="font-size:.72rem">
     </div>
   `).join("");
@@ -259,8 +279,18 @@ function delNotice(i){
 }
 function saveAllEdits(){
   const staff = allStaffList();
-  staff.forEach((p,i)=>{const el=document.getElementById("edStf"+i);if(el&&el.value.trim())p.name=el.value.trim()});
-  (stateData.union||[]).forEach((u,i)=>{const el=document.getElementById("edU"+i);if(el&&el.value.trim())u.name=el.value.trim()});
+  staff.forEach((p,i)=>{
+    const el=document.getElementById("edStf"+i);
+    if(el&&el.value.trim())p.name=el.value.trim();
+    const ph=document.getElementById("edStfPhoto"+i);
+    if(ph)p.photo=ph.value.trim();
+  });
+  (stateData.union||[]).forEach((u,i)=>{
+    const el=document.getElementById("edU"+i);
+    if(el&&el.value.trim())u.name=el.value.trim();
+    const ph=document.getElementById("edUPhoto"+i);
+    if(ph)u.photo=ph.value.trim();
+  });
   localStorage.setItem("GITE_PRO_V1",JSON.stringify(stateData));
   renderDirectory();draw();
 }
@@ -270,17 +300,27 @@ async function publishLiveNow(){
   const msgEl = document.getElementById("livePubMsg");
   if(msgEl){ msgEl.style.color="#0f766e"; msgEl.textContent="എല്ലാവർക്കും ലൈവ് ആയി അപ്‌ഡേറ്റ് ചെയ്യുന്നു..."; }
   try{
+    let usedPhotoChars = 0;
+    const MAX_TOTAL_PHOTO_CHARS = 38000;
+
     const packPerson = (p) => {
       if(!p) return { name: "", role: "" };
       const item = { name: p.name, role: p.role };
-      if(p.photo && typeof p.photo === "string" && p.photo.length < 22000){
-        item.photo = p.photo;
+      if(p.photo && typeof p.photo === "string"){
+        if(!p.photo.startsWith("data:image/")){
+          item.photo = p.photo.trim();
+        }else if(p.photo.length < 9000 && usedPhotoChars + p.photo.length < MAX_TOTAL_PHOTO_CHARS){
+          item.photo = p.photo;
+          usedPhotoChars += p.photo.length;
+        }
       }
       return item;
     };
+
     const packList = (arr) => (arr || []).map(packPerson);
     const fac = stateData.faculty || { general: [], language: { arabic: [], urdu: [], general: [] } };
     const lang = fac.language || { arabic: [], urdu: [], general: [] };
+
     const syncObj = {
       notices: stateData.notices || [],
       principal: packPerson(stateData.principal),
@@ -294,9 +334,10 @@ async function publishLiveNow(){
       },
       union: packList(stateData.union)
     };
+
     const encoded = encodeURIComponent(JSON.stringify(syncObj));
     await fetch(URL + "?save=" + encoded + "&t=" + Date.now(), { mode: "no-cors" });
-    if(msgEl){ msgEl.style.color="#15803d"; msgEl.textContent="✅ പേരും ഫോട്ടോയും നോട്ടീസും ലൈവ് ആയി അയച്ചു!"; }
+    if(msgEl){ msgEl.style.color="#15803d"; msgEl.textContent="✅ ലൈവ് ആയി അയച്ചു! മറ്റേ ഫോണിൽ Refresh ചെയ്യുക."; }
   }catch(e){
     if(msgEl){ msgEl.style.color="#dc2626"; msgEl.textContent="❌ അയക്കാൻ കഴിഞ്ഞില്ല. നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."; }
   }

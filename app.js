@@ -15,14 +15,15 @@ function loadInitialData(){
       }
     }
   }catch(e){}
-  return Object.assign({ importantPdfs: [] }, typeof PORTAL_DATA !== "undefined" ? PORTAL_DATA : {
+  const fallback = {
     notices: ["Welcome to GITE Academic Hub"],
     principal: { name: "Principal", role: "Principal", photo: "" },
     faculty: { general: [], language: { arabic: [], urdu: [], general: [] } },
     union: [],
     syllabus: { general: [], urdu: [], arabic: [] },
     ktet: []
-  });
+  };
+  return Object.assign({ importantPdfs: [] }, typeof PORTAL_DATA !== "undefined" ? PORTAL_DATA : fallback);
 }
 
 let stateData = loadInitialData();
@@ -317,3 +318,4 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
 }
 renderTicker();renderDirectory();renderQuiz();draw();syncFromCloud();
+

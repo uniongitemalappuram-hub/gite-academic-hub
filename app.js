@@ -201,9 +201,18 @@ function handlePdfUpload(input){
     if(titleInput) titleInput.value = "";
     input.value = "";
     draw();
+    refreshAdminUI();
     alert("PDF ചേർത്തു! താഴെയുള്ള 'Publish Live to Everyone' അമർത്തുക.");
   };
   reader.readAsDataURL(file);
+}
+
+function delPdf(i){
+  if(!stateData.importantPdfs) return;
+  stateData.importantPdfs.splice(i, 1);
+  localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
+  draw();
+  refreshAdminUI();
 }
 
 function allStaffList(){
@@ -259,10 +268,17 @@ function refreshAdminUI(){
     sec.style.marginTop = ".8rem";
     sec.innerHTML = `<label style="font-size:.76rem;font-weight:800">4. Upload Important PDF</label>
       <input type="text" id="pdfTitleTxt" class="fc" placeholder="PDF പേര് (ഉദാ: Exam Timetable)..." style="margin:.35rem 0 .4rem;padding:6px 9px;font-size:.8rem">
-      <input type="file" accept="application/pdf" onchange="handlePdfUpload(this)" style="font-size:.74rem;margin-bottom:.6rem">
+      <input type="file" accept="application/pdf" onchange="handlePdfUpload(this)" style="font-size:.74rem;margin-bottom:.5rem">
+      <div id="admPdfList" style="margin-bottom:.6rem"></div>
       <button type="button" class="sub-btn" style="background:#0f766e" onclick="publishLiveNow()">Publish Live to Everyone</button>
       <div id="livePubMsg" style="font-size:.75rem;margin-top:.45rem;font-weight:700;text-align:center"></div>`;
     dash.appendChild(sec);
+  }
+  const pList = document.getElementById("admPdfList");
+  if(pList){
+    pList.innerHTML = (stateData.importantPdfs || []).map((p, i) =>
+      `<div class="adm-row"><span>${esc(p.title)}</span><button type="button" class="del-btn" onclick="delPdf(${i})">Del</button></div>`
+    ).join("");
   }
   removeCopyDataBtn();
 }
@@ -349,14 +365,4 @@ async function syncFromCloud(){
     const remote = await res.json();
     if(remote && remote.notices && remote.principal){
       stateData = Object.assign({ importantPdfs: [] }, stateData, remote);
-      localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
-      renderTicker();renderDirectory();renderQuiz();draw();
-    }
-  }catch(e){}
-}
-
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
-}
-renderTicker();renderDirectory();renderQuiz();draw();syncFromCloud();
-
+      localStora

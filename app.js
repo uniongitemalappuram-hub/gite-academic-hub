@@ -365,4 +365,13 @@ async function syncFromCloud(){
     const remote = await res.json();
     if(remote && remote.notices && remote.principal){
       stateData = Object.assign({ importantPdfs: [] }, stateData, remote);
-      localStora
+            localStorage.setItem("GITE_PRO_V1", JSON.stringify(stateData));
+      renderTicker();renderDirectory();renderQuiz();draw();
+    }
+  }catch(e){}
+}
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister()));
+}
+renderTicker();renderDirectory();renderQuiz();draw();syncFromCloud();
